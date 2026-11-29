@@ -78,6 +78,12 @@ start.sh / start.ps1       one-terminal launchers (Mac/Linux, Windows)
   P&L) and by the graph links its path uses (`by_edge`, "P&L carried through the link").
   A multi-hop path's P&L is counted on every link of that path, so links are compared,
   not summed. Clicking a link highlights it on the graph.
+- Portfolio replay (portfolio_replay.py, POST /portfolio/replay, Portfolio tab "Historical
+  replay"): runs the backtest episodes on the user's holdings — predicted P&L (point-in-time
+  betas, 2 hops) vs realised P&L from each holding's mapped node over the window (a price
+  proxy, not the ticker's own history). Reports like-for-like realised, realised "outside the
+  model" (holdings with no modelled path: loss the graph was blind to), a sign hit count, and
+  skipped holdings (no data in window).
 - Reverse stress test (reverse_stress.py, POST /portfolio/reverse-stress, Portfolio tab):
   "which single move loses X% of the portfolio?" For every node with data, P&L per σ is
   measured with a 2σ probe (default max 2 hops, the depth the backtest supports) and
@@ -142,5 +148,4 @@ start.sh / start.ps1       one-terminal launchers (Mac/Linux, Windows)
   close), an as-of date / staleness warning on the badge, incremental refresh (button
   + on backend start), optional hysteresis around the VIX threshold. Caveat: the
   backtest shows regime-matched betas do not yet beat all-history betas out of sample.
-- Risk-desk layer: forward shocks, multi-shock, reverse stress and P&L attribution are all built;
-  a portfolio-replay backtest (how the portfolio would have fared in past episodes) is the open idea
+- Risk-desk layer: forward shocks, multi-shock, reverse stress, P&L attribution and historical replay are all built.

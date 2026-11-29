@@ -321,6 +321,20 @@ async def simulate_scenario_endpoint(body: dict):
         raise HTTPException(status_code=404, detail=str(e))
 
 
+@app.post("/portfolio/replay")
+async def portfolio_replay_endpoint(body: dict):
+    """
+    Body: { holdings: [{ticker, value, node?, duration?}], regime?, max_hops? (default 2) }
+    Replays the backtest episodes on this portfolio: predicted vs realised P&L.
+    """
+    from graph.portfolio_replay import portfolio_replay
+    holdings = body.get("holdings") or []
+    if not holdings:
+        raise HTTPException(status_code=400, detail="holdings is empty")
+    return portfolio_replay(holdings, regime=body.get("regime", "all"),
+                            max_hops=int(body.get("max_hops", 2)))
+
+
 @app.post("/portfolio/reverse-stress")
 async def reverse_stress_endpoint(body: dict):
     """

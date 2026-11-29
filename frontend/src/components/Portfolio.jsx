@@ -45,6 +45,9 @@ export default function Portfolio({ nodes, currentRegime, onSimResult }) {
   const [rev,      setRev]      = useState(null)
   const [revBusy,  setRevBusy]  = useState(false)
   const [revErr,   setRevErr]   = useState(null)
+  const [rep,      setRep]      = useState(null)
+  const [repBusy,  setRepBusy]  = useState(false)
+  const [repErr,   setRepErr]   = useState(null)
   const [running,  setRunning]  = useState(false)
   const [result,   setResult]   = useState(null)
   const [error,    setError]    = useState(null)
@@ -75,6 +78,22 @@ export default function Portfolio({ nodes, currentRegime, onSimResult }) {
       if (data.detail) throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail))
       setRev(data)
     } catch (e) { setRevErr(e.message) } finally { setRevBusy(false) }
+  }
+
+  async function runReplay() {
+    const holdings = parseHoldings(text)
+    if (holdings.length === 0) { setRepErr("Add at least one holding."); return }
+    setRepBusy(true); setRepErr(null); setRep(null)
+    try {
+      const res = await fetch("http://localhost:8000/portfolio/replay", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ holdings, regime }),
+      })
+      const data = await res.json()
+      if (data.detail) throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail))
+      setRep(data)
+    } catch (e) { setRepErr(e.message) } finally { setRepBusy(false) }
   }
 
   function useAsShock(r) {
@@ -396,6 +415,65 @@ export default function Portfolio({ nodes, currentRegime, onSimResult }) {
                 ))}
               </div>
             </div>
+          </div>
+        )}
+      </div>
+
+      {/* Historical replay */}
+      <div className="border-t border-slate-700 pt-3 space-y-2">
+        <p className="text-slate-200 font-medium">Historical replay</p>
+        <p className="text-slate-500 text-xs">
+          How these holdings would have fared in past stress episodes: what the model predicted
+          (using only data from before each episode) against what actually happened.
+        </p>
+        <button onClick={runReplay} disabled={repBusy}
+                className="w-full bg-slate-600 hover:bg-slate-500 disabled:bg-slate-700 text-white rounded px-3 py-2 font-medium transition-colors">
+          {repBusy ? "Replaying…" : "⏪ Replay past episodes"}
+        </button>
+        {repErr && <p className="text-red-400">{repErr}</p>}
+        {rep && (
+          <div className="space-y-2">
+            <p className="text-slate-400 text-xs">
+              Direction called correctly in {rep.sign_hits} of {rep.sign_scored} scorable episodes.
+            </p>
+            {rep.episodes.map((e) => (
+              <div key={e.name} className="bg-slate-700 rounded px-3 py-2 text-xs space-y-1">
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-100">{e.name}</span>
+                  <span className="text-slate-500 whitespace-nowrap">{e.window}</span>
+                </div>
+                {e.error ? (
+                  <p className="text-slate-500">{e.error}</p>
+                ) : (
+                  <>
+                    <div className="flex justify-between gap-2">
+                      <span className="text-slate-400">Predicted</span>
+                      <span className="font-mono text-slate-200">{money(e.predicted_pnl)}</span>
+                    </div>
+                    <div className="flex justify-between gap-2">
+                      <span className="text-slate-400">Realised (same holdings)</span>
+                      <span className="font-mono text-slate-200">
+                        {money(e.realised_modelled)}
+                        {e.sign_hit === true && <span className="text-emerald-400"> ✓</span>}
+                        {e.sign_hit === false && <span className="text-red-400"> ✗</span>}
+                      </span>
+                    </div>
+                    {e.realised_outside !== 0 && (
+                      <div className="flex justify-between gap-2">
+                        <span className="text-amber-500">Realised outside the model</span>
+                        <span className="font-mono text-amber-500">{money(e.realised_outside)}</span>
+                      </div>
+                    )}
+                    <p className="text-slate-600">
+                      {e.n_modelled} of {e.n_holdings} holdings had a modelled path
+                      {e.skipped.length > 0 && ` · skipped (no data): ${e.skipped.map(s => s.ticker).join(", ")}`}
+                      {" · "}{e.source} {e.source_move > 0 ? "+" : ""}{e.source_move}{e.unit === "bps" ? " bps" : "%"}
+                    </p>
+                  </>
+                )}
+              </div>
+            ))}
+            <p className="text-slate-600 text-xs">{rep.note} “Outside the model” is loss the graph could not see.</p>
           </div>
         )}
       </div>
