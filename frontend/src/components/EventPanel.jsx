@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useMemo } from "react"
 import { api } from "../api/client"
 import {
   LineChart, Line, XAxis, YAxis, Tooltip,
@@ -76,6 +76,26 @@ function EventChart({ nodeId, date, label }) {
 
 export default function EventPanel({ events, onEventSelect, selectedEvent }) {
   const [expanded, setExpanded] = useState(null)
+  const [newestFirst, setNewestFirst] = useState(true)
+  const [typeFilter, setTypeFilter] = useState("all")
+  const [query, setQuery] = useState("")
+
+  const types = useMemo(() => [...new Set((events ?? []).map(e => e.type))].sort(), [events])
+
+  // Chronological by date (ISO strings sort correctly); undated events go last either way
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    const list = (events ?? []).filter(e =>
+      (typeFilter === "all" || e.type === typeFilter) &&
+      (!q || `${e.label} ${e.description} ${e.affected_nodes.join(" ")}`.toLowerCase().includes(q))
+    )
+    return list.sort((a, b) => {
+      if (!a.date && !b.date) return 0
+      if (!a.date) return 1
+      if (!b.date) return -1
+      return newestFirst ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)
+    })
+  }, [events, newestFirst, typeFilter, query])
 
   function handleClick(event) {
     const isExpanding = expanded?.id !== event.id
@@ -90,7 +110,33 @@ export default function EventPanel({ events, onEventSelect, selectedEvent }) {
   return (
     <div className="p-4 space-y-2 text-sm">
       <h2 className="text-white font-semibold text-base mb-3">Historical Events</h2>
-      {events.map(event => (
+
+      <div className="space-y-2 mb-2">
+        <div className="flex gap-2">
+          <input value={query} onChange={(e) => setQuery(e.target.value)}
+                 placeholder="Search events or nodes…"
+                 className="flex-1 min-w-0 bg-slate-800 border border-slate-600 text-slate-200 text-xs rounded px-2 py-1.5" />
+          <button onClick={() => setNewestFirst(v => !v)}
+                  className="bg-slate-800 border border-slate-600 hover:border-slate-400 text-slate-300 text-xs rounded px-2 py-1.5 whitespace-nowrap"
+                  title="Flip the date order">
+            {newestFirst ? "Newest first ↓" : "Oldest first ↑"}
+          </button>
+        </div>
+        <div className="flex flex-wrap gap-1">
+          {["all", ...types].map(t => (
+            <button key={t} onClick={() => setTypeFilter(t)}
+                    className={`px-2 py-0.5 rounded-full text-xs border transition-colors ${
+                      typeFilter === t ? "border-blue-500 bg-slate-600 text-white"
+                                       : "border-slate-600 text-slate-400 hover:text-slate-200"}`}>
+              {t.replace("_", " ")}
+            </button>
+          ))}
+        </div>
+        <p className="text-slate-600 text-xs">{shown.length} of {events.length} events</p>
+      </div>
+      {shown.length === 0 && <p className="text-slate-500 text-xs">No events match.</p>}
+
+      {shown.map(event => (
         <div
           key={event.id}
           className={`rounded-lg border transition-colors cursor-pointer

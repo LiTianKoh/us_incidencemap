@@ -92,6 +92,14 @@ start.sh / start.ps1       one-terminal launchers (Mac/Linux, Windows)
   Moves needing a >100% fall are counted as unreachable. Target figures are approximate
   (the simulator drops impacts <0.001). Unmodelled tickers are listed, not assumed safe.
   "use as shock" copies a result into the forward test.
+- Events tab: search box, event-type filter chips and a newest/oldest-first toggle (default
+  newest first, by date).
+- AI tab review step: everything is editable before commit — event type/date/label/description,
+  affected-node chips (✕ removes), each new node's label/type/description, each new edge's
+  label/direction/lag/confidence/notes — and nodes/edges can be removed. Removing a new node
+  also removes edges and affected-node entries that reference it (and says so). "Reset edits"
+  restores the parsed JSON; the commit button reads "Commit edited version" once changed. Event
+  dates are checked as YYYY-MM-DD. The committed payload is the edited one. Reasoning is read-only.
 - Undo/redo (useUndo.js, ⌘/Ctrl+Z, Shift+⌘/Ctrl+Z, header buttons): node moves,
   Auto-layout (runs in place, no reload) and node/edge edits (label, description,
   notes, direction, confidence, lag, regimes — undo PATCHes the old values back).
@@ -141,8 +149,6 @@ start.sh / start.ps1       one-terminal launchers (Mac/Linux, Windows)
   "est." results as placeholders, not forecasts.
 
 ## Planned (not started)
-- AI tab: edit buttons on each parsed node/edge/section before commit
-- Events tab: chronological sort / filter
 - Regime monitor (tentative): the regime is rule-based on FEDFUNDS + VIX only (no
   news). Add a daily 'nowcast' (latest VIX + DFF, labelled provisional until month
   close), an as-of date / staleness warning on the badge, incremental refresh (button
