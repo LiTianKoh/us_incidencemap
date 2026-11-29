@@ -1,4 +1,5 @@
 import { computeHubOrbitLayout } from "../hubLayout"
+import RegimeMonitor from "./RegimeMonitor"
 import { useEffect, useRef, useState, useCallback } from "react"
 import cytoscape from "cytoscape"
 
@@ -148,7 +149,7 @@ function applyPositions(cy, map) {
 
 export default function GraphCanvas({
   graphData, nodes, selectedNode, onNodeClick, onBackgroundClick,
-  highlightedPath, currentRegime, pushUndo
+  highlightedPath, currentRegime, pushUndo, onRegimeRefreshed
 }) {
   const containerRef = useRef(null)
   const cyRef        = useRef(null)
@@ -555,18 +556,13 @@ export default function GraphCanvas({
         style={{ background: "#1e293b" }}
       />
 
-      {/* Regime badge — top-left */}
+      {/* Regime badge + monitor panel — top-left */}
       {regimeStyle && (
-        <div className={`absolute top-4 left-4 flex items-center gap-2
-                         ${regimeStyle.bg} ${regimeStyle.text}
-                         rounded-lg px-3 py-1.5 text-xs font-medium
-                         border border-white/10 shadow-lg`}>
-          <span className="w-2 h-2 rounded-full bg-current opacity-80" />
-          <span>{regimeStyle.label} regime</span>
-          {currentRegime.since && (
-            <span className="opacity-50 font-normal">since {currentRegime.since}</span>
-          )}
-        </div>
+        <RegimeMonitor
+          currentRegime={currentRegime}
+          colours={REGIME_COLOURS}
+          onRefreshed={onRegimeRefreshed}
+        />
       )}
 
       {/* Bottom-right controls */}

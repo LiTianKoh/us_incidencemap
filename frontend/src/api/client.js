@@ -19,6 +19,8 @@ export const api = {
   edgeStats:      (regime = "all") => get(`/edge-stats?regime=${regime}`),
   edgeStat:       (src, tgt)       => get(`/edge-stats/${src}/${tgt}`),
   regimeCurrent:  ()               => get("/regime/current"),
+  regimeMonitor:  ()               => get("/regime/monitor"),
+  regimeRefresh:  ()               => fetch(`${BASE}/regime/refresh`, { method: "POST" }).then(r => r.json()),
   regimeHistory:  ()               => get("/regime/history"),
   regimeAutoTag:  (preserveManual = true) => fetch(`${BASE}/regime/auto-tag?preserve_manual=${preserveManual}`, { method: "POST" }).then(r => r.json()),
 

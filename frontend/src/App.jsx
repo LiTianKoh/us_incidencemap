@@ -360,6 +360,7 @@ export default function App() {
           highlightedPath={highlightedPath}
           currentRegime={currentRegime}
           pushUndo={pushUndo}
+          onRegimeRefreshed={() => api.regimeCurrent().then(setCurrentRegime).catch(() => {})}
         />
 
         {/* Undo / redo toast */}

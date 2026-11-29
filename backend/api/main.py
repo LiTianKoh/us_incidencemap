@@ -212,6 +212,42 @@ def regime_current():
     return get_current_regime()
 
 
+@app.get("/regime/monitor")
+def regime_monitor():
+    """
+    Daily provisional regime (nowcast) beside the official month-end regime, with the
+    as-of date of each input, staleness warnings, distance to each trigger and the last
+    refresh status. Read-only; POST /regime/refresh pulls fresh data.
+    """
+    from graph.regime_monitor import monitor
+    return monitor()
+
+
+@app.post("/regime/refresh")
+def regime_refresh():
+    """Incrementally pull the latest VIX / DFF / FEDFUNDS, then return the monitor."""
+    from graph.regime_monitor import refresh, monitor
+    result = refresh()
+    out = monitor()
+    out["refresh_result"] = result
+    return out
+
+
+@app.on_event("startup")
+def _refresh_regime_on_start():
+    """Top up the regime inputs in the background when the backend starts (at most hourly)."""
+    import threading
+
+    def _go():
+        try:
+            from graph.regime_monitor import refresh_if_due
+            refresh_if_due()
+        except Exception as e:   # never let a data hiccup affect the API
+            print(f"[regime monitor] startup refresh skipped: {e}")
+
+    threading.Thread(target=_go, daemon=True).start()
+
+
 @app.get("/regime/history")
 def regime_history():
     """Return the full monthly regime history as a list of {date, regime} dicts."""

@@ -45,6 +45,18 @@ start.sh / start.ps1       one-terminal launchers (Mac/Linux, Windows)
 - Regimes (from FEDFUNDS + VIX): zirp, hiking, easing, risk_off (priority), normal.
   Auto-tagger tags an edge to a regime when regime R² >= 1.25x the 'all' baseline
   and n >= 20.
+- Regime monitor (regime_monitor.py; GET /regime/monitor, POST /regime/refresh; the regime badge
+  on the graph opens the panel). The official regime is month-end FEDFUNDS + VIX, so it lags.
+  The monitor adds a DAILY provisional nowcast from the latest VIX close and the daily FRED
+  series DFF (same thresholds; falls back to monthly FEDFUNDS if DFF is absent), with
+  hysteresis (risk_off on above VIX 28, off only below 25), the as-of date of each input,
+  staleness warnings (VIX > 4 days, DFF > 7), distance to each trigger, a 180-day history
+  strip and a flag when nowcast != official. `refresh()` incrementally re-pulls the last
+  weeks of VIX (Yahoo) and DFF / FEDFUNDS (FRED, needs FRED_API_KEY) — each source isolated,
+  an empty result counts as failure, errors are recorded in data/regime_monitor_state.json
+  (machine-specific; gitignore it). The backend refreshes in a background thread on startup
+  (at most hourly) and the panel has a Refresh button. The nowcast never changes the
+  official regime, the Simulator's regime selection, or the edge statistics.
 - Edge stats (enrichment.py): monthly + daily OLS per regime. Rate nodes
   (fed_rate, yield_10y, yield_2y) use level changes in percentage points; every
   other node uses % change — percent-changes of a yield near 0% are meaningless.
@@ -149,9 +161,8 @@ start.sh / start.ps1       one-terminal launchers (Mac/Linux, Windows)
   "est." results as placeholders, not forecasts.
 
 ## Planned (not started)
-- Regime monitor (tentative): the regime is rule-based on FEDFUNDS + VIX only (no
-  news). Add a daily 'nowcast' (latest VIX + DFF, labelled provisional until month
-  close), an as-of date / staleness warning on the badge, incremental refresh (button
-  + on backend start), optional hysteresis around the VIX threshold. Caveat: the
-  backtest shows regime-matched betas do not yet beat all-history betas out of sample.
+- Nothing queued. Ideas: a true credit-spread series for hy_spreads, policy-surprise series
+  for fed_rate, more price/macro coverage so fewer edges rest on the 0.10 fallback
+  (`python -m graph.coverage` lists the gaps), regime-aware betas only once they beat
+  all-history betas out of sample (the backtest says they do not yet).
 - Risk-desk layer: forward shocks, multi-shock, reverse stress, P&L attribution and historical replay are all built.

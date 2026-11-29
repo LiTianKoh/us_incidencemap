@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-29T05:46:31+00:00",
+  "sources": {
+    "VIX": {
+      "ok": true,
+      "rows": 8,
+      "latest": "2026-11-27"
+    },
+    "DFF": {
+      "ok": true,
+      "rows": 398,
+      "latest": "2026-11-26"
+    },
+    "FEDFUNDS": {
+      "ok": true,
+      "rows": 4,
+      "latest": "2026-10-01"
+    }
+  },
+  "ok": true
+}
