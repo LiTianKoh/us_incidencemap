@@ -7,7 +7,8 @@ Algorithm:
   At each hop, running_impact *= edge_beta * DAMPEN_PER_HOP.
   Cycle detection: never revisit a node in the current path.
   Beta source: edge_stats, regime-aware (falls back to 'all').
-  If no empirical beta exists for an edge, uses direction × FALLBACK_BETA.
+  If no empirical beta exists for an edge, uses a standardised default: direction × FALLBACK_BETA ×
+  σ_target/σ_source (0.10σ per σ), or the raw 0.10 when an end has no data.
 
 Shock input:
   Accepts shock_real (in the node's natural unit: bps for rate nodes,
@@ -74,6 +75,7 @@ class ImpactResult:
     n_hops:     int
     via:        str
     fallback_hops: int = 0
+    proxy_hops: int = 0      # hops whose beta was measured on a proxy series (e.g. fed_rate via yield_2y)
 
 
 def _load_node_sigmas() -> dict:
@@ -151,7 +153,7 @@ def _load_betas(regime: str, directions: dict) -> dict:
     """
     conn = get_conn()
     rows = conn.execute("""
-        SELECT source, target, regime, beta, lag_days, r_squared, n_obs
+        SELECT source, target, regime, beta, lag_days, r_squared, n_obs, driver
         FROM edge_stats
         WHERE freq = 'monthly' AND regime IN (?, 'all')
         ORDER BY
@@ -171,10 +173,12 @@ def _load_betas(regime: str, directions: dict) -> dict:
             continue
         if want is not None and beta * want <= 0:
             continue
+        drv = row["driver"]
         betas[key] = {
             "beta":     beta,
             "lag_days": int(row["lag_days"]),
             "regime":   row["regime"],
+            "driver":   None if drv is None or drv != drv else drv,
         }
     return betas
 
@@ -247,11 +251,11 @@ def simulate_shock(
         adjacency[edge["source"]].append(edge)
 
     # BFS
-    queue = [(node_id, start_ret, 0, [node_id], [], 0)]
+    queue = [(node_id, start_ret, 0, [node_id], [], 0, 0)]
     best  = {}
 
     while queue:
-        curr, impact, lag, path, confidences, n_fb = queue.pop(0)
+        curr, impact, lag, path, confidences, n_fb, n_px = queue.pop(0)
 
         if len(path) - 1 >= max_hops:
             continue
@@ -267,10 +271,19 @@ def simulate_shock(
                 beta     = betas[key]["beta"]
                 edge_lag = betas[key]["lag_days"]
                 fb       = 0
+                px       = 1 if betas[key].get("driver") else 0
             else:
-                beta     = FALLBACK_BETA * edge.get("direction", 1)
+                # Standardised default: a 1σ move in the source moves the target FALLBACK_BETA σ,
+                # i.e. beta = FALLBACK_BETA * σ_target / σ_source. A raw 0.10 treated 50 bps
+                # (0.5 pp) as a 0.5 return and sent gold/tech to ±4%. Where either end has no
+                # data (abstract nodes) there is no σ to scale by, so the raw default remains.
+                sd_s = (sigmas.get(curr) or {}).get("sigma_native")
+                sd_t = (sigmas.get(nxt)  or {}).get("sigma_native")
+                scale = (sd_t / sd_s) if sd_s and sd_t else 1.0
+                beta     = FALLBACK_BETA * scale * edge.get("direction", 1)
                 edge_lag = edge.get("lag_days", 5)
                 fb       = 1
+                px       = 0
 
             new_impact = impact * beta * DAMPEN_PER_HOP
             new_lag    = lag + edge_lag
@@ -291,12 +304,13 @@ def simulate_shock(
                 n_hops     = len(new_path) - 1,
                 via        = curr,
                 fallback_hops = n_fb + fb,
+                proxy_hops    = n_px + px,
             )
 
             if nxt not in best or abs(new_impact) > abs(best[nxt].impact):
                 best[nxt] = result
 
-            queue.append((nxt, new_impact, new_lag, new_path, new_conf, n_fb + fb))
+            queue.append((nxt, new_impact, new_lag, new_path, new_conf, n_fb + fb, n_px + px))
 
     results = sorted(best.values(), key=lambda r: abs(r.impact), reverse=True)
 
@@ -316,6 +330,7 @@ def simulate_shock(
                 "impact_pct": round(r.impact * 100, 3),   # in the node's own unit: % or bps (see "unit")
                 "unit":          "bps" if r.node_id in BPS_NODES else "%",
                 "fallback_hops": r.fallback_hops,
+                "proxy_hops":    r.proxy_hops,
                 "empirical":     r.fallback_hops == 0,
                 # direct: one measured edge (backtest-supported);
                 # chained: 2+ measured edges — walk-forward tests show no
@@ -380,7 +395,8 @@ def simulate_scenario(
             contribs[r["node_id"]].append({
                 "source": src, "impact": r["impact"], "path": r["path"],
                 "n_hops": r["n_hops"], "empirical": r["empirical"],
-                "fallback_hops": r["fallback_hops"], "lag_days": r["lag_days"]})
+                "fallback_hops": r["fallback_hops"], "proxy_hops": r.get("proxy_hops", 0),
+                "lag_days": r["lag_days"]})
             if r["node_id"] in seen and r["node_id"] != src:
                 linked.append({"from": src, "to": r["node_id"]})
 
@@ -397,6 +413,7 @@ def simulate_scenario(
             "unit":       "bps" if nid in BPS_NODES else "%",
             "empirical":  all(c["empirical"] for c in cs),
             "fallback_hops": fb,
+            "proxy_hops": max(c.get("proxy_hops", 0) for c in cs),
             "reliability": ("guess" if any(c["fallback_hops"] for c in cs) else
                             "direct" if dom["n_hops"] <= 1 else "chained"),
             "lag_days":   max(c["lag_days"] for c in cs),

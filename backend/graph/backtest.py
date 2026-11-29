@@ -40,7 +40,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from graph.enrichment import _load_series, _changes, RATE_NODES
+from graph.enrichment import (_load_series, _changes, RATE_NODES,
+                              effective_driver, proxy_passthrough)
 from graph.regimes import get_regime_dates
 from graph.simulator import (
     simulate_shock, MIN_BETA_R2, MIN_BETA_N,
@@ -81,7 +82,7 @@ def _monthly(node_id: str):
 
 def _pair(source: str, target: str, lag_days: int):
     """Aligned (x_lagged, y) monthly frame, or None if either series is missing."""
-    s, t = _monthly(source), _monthly(target)
+    s, t = _monthly(effective_driver(source, target)), _monthly(target)   # proxy-aware (see enrichment)
     if s is None or t is None:
         return None
     lag_months = round((lag_days or 0) / 21)
@@ -201,7 +202,10 @@ def walk_forward_edges() -> list:
             "source": e["source"], "target": e["target"],
             "direction": direction, "confidence": e.get("confidence"),
             "lag_days": e.get("lag_days", 0),
-            "sign_ok": sign_ok, "verdict": verdict, **res,
+            "sign_ok": sign_ok, "verdict": verdict,
+            # set when the series was measured on a proxy (e.g. fed_rate edges use yield_2y)
+            "driver": (lambda d: d if d != e["source"] else None)(effective_driver(e["source"], e["target"])),
+            **res,
         })
     return out
 
@@ -229,9 +233,14 @@ def _pit_betas(cutoff: pd.Timestamp, edges: list) -> dict:
             continue
         if b * e.get("direction", 1) <= 0:
             continue
+        drv = effective_driver(e["source"], e["target"])
+        proxied = drv != e["source"]
+        # a proxied beta is per unit of the proxy; scale by the pass-through known at the cutoff
+        # (point-in-time) so it answers "per unit move in the source", as the live simulator's does
+        pt = proxy_passthrough(e["source"], cutoff)[0] if proxied else 1.0
         betas[(e["source"], e["target"])] = {
-            "beta": b, "lag_days": round((e.get("lag_days", 0) or 0) / 21) * 21,
-            "regime": "all",
+            "beta": b * pt, "lag_days": round((e.get("lag_days", 0) or 0) / 21) * 21,
+            "regime": "all", "driver": drv if proxied else None,
         }
     return betas
 

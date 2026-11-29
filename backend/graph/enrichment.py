@@ -11,6 +11,17 @@ RATE_NODES = {
 }
 
 
+# Proxy drivers. The policy rate is a step series (flat most months), so a monthly regression
+# of anything on its changes has almost nothing to work with. The 2-year Treasury yield is the
+# market's running estimate of the policy path and moves continuously, so edges that START at
+# fed_rate are measured on yield_2y changes instead, scaled by the measured pass-through from
+# fed_rate to yield_2y (see proxy_passthrough). This is a modelling assumption and is flagged
+# wherever it is used: edge_stats.driver, the simulator's "proxy_hops", the Validation tab.
+PROXY_DRIVERS = {"fed_rate": "yield_2y"}
+PASSTHROUGH_MIN_N  = 60      # monthly observations needed to trust a measured pass-through
+PASSTHROUGH_MIN_R2 = 0.10
+
+
 def _changes(series: pd.Series, node_id: str, rule: str) -> pd.Series:
     """Resample then convert to changes: pp diff for rate nodes, else pct_change."""
     s = series.resample(rule).last().ffill()
@@ -50,6 +61,49 @@ def _load_series(node_id: str) -> pd.Series | None:
     return result.set_index("date")["close"]
 
 
+_driver_ok: dict = {}
+
+
+def effective_driver(source_id: str, target_id: str) -> str:
+    """
+    The series whose changes stand in for `source_id` on this edge. Normally the source
+    itself. For a proxied source it is the proxy, unless the target IS the proxy (that edge
+    would regress the proxy on itself) or the proxy has no data.
+    """
+    d = PROXY_DRIVERS.get(source_id)
+    if not d or d == target_id:
+        return source_id
+    if d not in _driver_ok:
+        _driver_ok[d] = _load_series(d) is not None
+    return d if _driver_ok[d] else source_id
+
+
+def proxy_passthrough(source_id: str, cutoff=None) -> tuple:
+    """
+    How much of a one-unit move in `source_id` shows up in its proxy: the monthly beta of the
+    proxy's changes on the source's changes (same month), full sample or up to `cutoff`.
+    Returns (beta, r_squared). Falls back to (1.0, None) — full pass-through — when there is
+    too little data or the fit is weak or implausible, so the result is never worse than the
+    naive assumption.
+    """
+    d = PROXY_DRIVERS.get(source_id)
+    if not d:
+        return 1.0, None
+    s, p = _load_series(source_id), _load_series(d)
+    if s is None or p is None:
+        return 1.0, None
+    df = pd.concat([_changes(s, source_id, "ME"), _changes(p, d, "ME")], axis=1, join="inner").dropna()
+    df.columns = ["x", "y"]
+    if cutoff is not None:
+        df = df[df.index <= cutoff]
+    if len(df) < PASSTHROUGH_MIN_N:
+        return 1.0, None
+    st = _compute_stats(df["x"].values, df["y"].values)
+    if st["r_squared"] < PASSTHROUGH_MIN_R2 or not (0 < st["beta"] <= 1.5):
+        return 1.0, st["r_squared"]
+    return st["beta"], st["r_squared"]
+
+
 def _compute_stats(x: np.ndarray, y: np.ndarray) -> dict:
     """Run OLS and return r, beta, R², n."""
     correlation = float(np.corrcoef(x, y)[0, 1])
@@ -81,17 +135,24 @@ def compute_edge_magnitude(
     If regime_filter is provided (a DatetimeIndex of month-end dates),
     only months overlapping those dates are included in the regression.
     """
-    src = _load_series(source_id)
+    driver = effective_driver(source_id, target_id)
+    src = _load_series(driver)
     tgt = _load_series(target_id)
 
     if src is None or tgt is None:
         return []
 
+    # Edges measured on a proxy carry the proxy's id and are scaled by the measured pass-through
+    # so the stored beta answers "effect per unit move in the SOURCE" (what the simulator needs).
+    proxied = driver != source_id
+    pt = proxy_passthrough(source_id)[0] if proxied else 1.0
+    extra = {"driver": driver if proxied else None}
+
     results = []
     MIN_OBS = 30
 
     # ── Daily ────────────────────────────────────────────────────────────────
-    src_d = _changes(src, source_id, "B")
+    src_d = _changes(src, driver, "B")
     tgt_d = _changes(tgt, target_id, "B")
 
     combined_d = pd.concat([src_d, tgt_d], axis=1, join="inner").dropna()
@@ -116,11 +177,11 @@ def compute_edge_magnitude(
                 "source": source_id, "target": target_id,
                 "lag_days": lag_days, "freq": "daily",
                 "regime": regime_label,
-                **stats,
+                **{**stats, "beta": round(stats["beta"] * pt, 4)}, **extra,
             })
 
     # ── Monthly ──────────────────────────────────────────────────────────────
-    src_m = _changes(src, source_id, "ME")
+    src_m = _changes(src, driver, "ME")
     tgt_m = _changes(tgt, target_id, "ME")
 
     combined_m = pd.concat([src_m, tgt_m], axis=1, join="inner").dropna()
@@ -147,7 +208,7 @@ def compute_edge_magnitude(
                 "lag_days": lag_months * 21,   # stored in (approx.) days
                 "freq": "monthly",
                 "regime": regime_label,
-                **stats,
+                **{**stats, "beta": round(stats["beta"] * pt, 4)}, **extra,
             })
 
     return results
@@ -201,13 +262,13 @@ def enrich_all_edges() -> list[dict]:
                 conn.execute("""
                     INSERT OR REPLACE INTO edge_stats
                     (source, target, lag_days, freq, regime,
-                     correlation, beta, r_squared, n_obs)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                     correlation, beta, r_squared, n_obs, driver)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, [
                     stats["source"], stats["target"],
                     stats["lag_days"], stats["freq"], stats["regime"],
                     stats["correlation"], stats["beta"],
-                    stats["r_squared"], stats["n_obs"],
+                    stats["r_squared"], stats["n_obs"], stats.get("driver"),
                 ])
                 print(
                     f"  OK  {src:20} → {tgt:20} "

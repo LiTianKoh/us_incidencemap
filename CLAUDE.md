@@ -64,6 +64,13 @@ start.sh / start.ps1       one-terminal launchers (Mac/Linux, Windows)
   edge_stats PK is (source, target, lag_days, freq, regime); db.init_db() rebuilds
   an older table with the legacy 3-column PK (which made each regime overwrite the
   last). After any change to enrichment, run `python -m graph.enrichment`.
+- Proxy drivers (enrichment.PROXY_DRIVERS = {fed_rate: yield_2y}): edges starting at fed_rate
+  are regressed on yield_2y changes and the beta is multiplied by the measured pass-through
+  (monthly beta of d yield_2y on d fed_rate; falls back to 1.0 if n < 60 or R2 < 0.10). The
+  proxy is an assumption, flagged in edge_stats.`driver`, the simulator (`proxy_hops`, violet
+  "2y proxy" tag) and Validation ("via yield_2y"). Not used when the target is the proxy itself.
+  Adding the `driver` column rebuilds edge_stats: re-run `python -m graph.enrichment`, then
+  the backtest, and restart the backend.
 - Simulator: BFS from the shocked node; at each hop change *= beta * 0.8
   (dampening is a heuristic; tested and NOT tunable — multi-hop chains show no
   out-of-sample skill for any damping value. Results carry reliability: direct /
@@ -71,7 +78,7 @@ start.sh / start.ps1       one-terminal launchers (Mac/Linux, Windows)
   (bps for rate nodes, % for the rest) and propagated in the same native units the
   betas were estimated in. Only monthly betas are used, and a beta must pass a
   quality gate (R2 >= 0.02, n >= 20, sign agrees with the edge direction), else the
-  flagged fallback (direction x 0.10) is used. Each result reports its own unit
+  flagged fallback (direction x 0.10 x sigma_target/sigma_source) is used. Each result reports its own unit
   (% or bps), `fallback_hops` and `empirical`; the UI shows "est." for fallbacks.
 - Multi-shock scenarios (simulator.simulate_scenario, POST /simulate/scenario; portfolio
   /portfolio/shock also takes `shocks`): several simultaneous shocks are propagated
@@ -155,10 +162,11 @@ start.sh / start.ps1       one-terminal launchers (Mac/Linux, Windows)
 - hy_spreads is the HYG ETF *price*, which moves opposite to spreads; edges written
   as "spreads up -> X" get a contradicting sign and are rejected by the gate. Needs
   a true spread series (FRED ICE BofA series may have only a few years of history).
-- fed_rate is a sparse step series (flat most months), so linear monthly betas
-  from it are weak; policy *surprises* would model it better than level changes.
-- The 0.10 fallback beta is unit-naive for rate nodes (percentage points); treat
-  "est." results as placeholders, not forecasts.
+- fed_rate is a sparse step series (flat most months). Its edges are therefore measured
+  on yield_2y changes (see Proxy drivers); some still fail the gate even then. Policy
+  *surprises* would model it better.
+- The fallback beta is standardised (0.10 sigma_target per sigma_source), so it is
+  unit-aware, but it is still a guess: "est." results are placeholders, not forecasts.
 
 ## Planned (not started)
 - Nothing queued. Ideas: a true credit-spread series for hy_spreads, policy-surprise series

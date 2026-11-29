@@ -22,6 +22,7 @@ EDGE_STATS_DDL = """
         beta         DOUBLE,
         r_squared    DOUBLE,
         n_obs        INTEGER,
+        driver       VARCHAR,          -- proxy series the beta was measured on (NULL = the source itself)
         computed_at  TIMESTAMP DEFAULT current_timestamp,
         PRIMARY KEY (source, target, lag_days, freq, regime)
     )
@@ -44,9 +45,11 @@ def _ensure_edge_stats(conn) -> None:
             "SELECT constraint_column_names FROM duckdb_constraints() "
             "WHERE table_name = 'edge_stats' AND constraint_type = 'PRIMARY KEY'"
         ).fetchone()
-        if pk and list(pk[0]) == EDGE_STATS_PK:
+        cols = {r[0] for r in conn.execute(
+            "SELECT column_name FROM information_schema.columns WHERE table_name = 'edge_stats'").fetchall()}
+        if pk and list(pk[0]) == EDGE_STATS_PK and "driver" in cols:
             return
-        print("edge_stats has an outdated primary key — rebuilding (re-run enrichment).")
+        print("edge_stats has an outdated layout — rebuilding (re-run enrichment).")
         conn.execute("DROP TABLE edge_stats")
     conn.execute(EDGE_STATS_DDL)
 

@@ -16,6 +16,7 @@ const GLOSSARY = [
   ["Out-of-sample R²", "Share of a node’s monthly movement the arrow explains on data it had not seen. Small values are normal for noisy monthly data."],
   ["Validated / weak / fails", "Per-arrow verdict: validated = predicts well out of sample; weak = small effect; fails = no better than chance."],
   ["Sign contradicts direction", "Arrows whose measured sign is opposite to the one you drew — worth checking by hand."],
+  ["via yield_2y", "Arrows that start at the Fed funds rate are measured on 2-year Treasury yield changes (scaled by the measured pass-through from the policy rate), because the policy rate is a step series that is flat most months and cannot be regressed on. It is an approximation: the verdict tests the 2y → target link."],
   ["Regime layer", "Compares betas fitted only on months in the same regime vs. all history. If regime betas win on fewer than half the edges, splitting by regime is adding noise, not value."],
 ]
 
@@ -93,6 +94,11 @@ function EdgeTable({ edges, onHighlight }) {
               >
                 <span className="text-xs text-slate-200 flex-1 truncate">
                   {e.source} → {e.target}
+                  {e.driver && (
+                    <span className="text-violet-400" title={`Measured on ${e.driver} changes instead of ${e.source} (a step series). Approximation.`}>
+                      {" "}· via {e.driver}
+                    </span>
+                  )}
                 </span>
                 <span className="text-xs text-slate-400 font-mono">R² {e.oos_r2}</span>
                 <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${VERDICT_STYLE[e.verdict]}`}>

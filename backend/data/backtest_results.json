@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T01:48:27+00:00",
+  "generated_at": "2026-11-29T10:26:44+00:00",
   "params": {
     "min_train_months": 60,
     "min_oos_months": 36,
@@ -8,26 +8,26 @@
   },
   "summary": {
     "n_edges_tested": 82,
-    "validated": 32,
+    "validated": 38,
     "weak": 10,
-    "fails": 40,
-    "sign_contradicts_direction": 20,
-    "median_oos_r2": 0.0126,
+    "fails": 34,
+    "sign_contradicts_direction": 14,
+    "median_oos_r2": 0.0547,
     "by_edge_confidence": {
       "2": {
         "n": 48,
-        "validated": 0.208,
-        "fails": 0.646
+        "validated": 0.312,
+        "fails": 0.562
       },
       "3": {
         "n": 34,
-        "validated": 0.647,
-        "fails": 0.265
+        "validated": 0.676,
+        "fails": 0.206
       }
     },
     "regime_layer": {
       "edges_with_regime_betas": 82,
-      "median_lift": -0.0107,
+      "median_lift": -0.0095,
       "share_improved": 0.378
     }
   },
@@ -40,6 +40,7 @@
       "lag_days": 1,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 215,
       "first_oos": "2009-01-31",
       "oos_r2": 0.8779,
@@ -62,6 +63,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": 0.7239,
@@ -84,6 +86,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 48,
       "first_oos": "2022-12-31",
       "oos_r2": 0.662,
@@ -99,6 +102,29 @@
       "beta_flips": 0
     },
     {
+      "source": "fed_rate",
+      "target": "yield_10y",
+      "direction": 1,
+      "confidence": 2,
+      "lag_days": 7,
+      "sign_ok": true,
+      "verdict": "validated",
+      "driver": "yield_2y",
+      "n_oos": 262,
+      "first_oos": "2005-02-28",
+      "oos_r2": 0.5856,
+      "oos_r2_regime": 0.5704,
+      "regime_lift": -0.0153,
+      "regime_coverage": 0.824,
+      "hit_rate": 0.827,
+      "hit_z": 10.29,
+      "hit_big": 0.962,
+      "corr": 0.762,
+      "beta_last": 0.8122,
+      "beta_median": 0.8058,
+      "beta_flips": 0
+    },
+    {
       "source": "samsung_stock",
       "target": "kospi_index",
       "direction": 1,
@@ -106,6 +132,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": 0.5757,
@@ -128,6 +155,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 226,
       "first_oos": "2008-02-29",
       "oos_r2": 0.5434,
@@ -150,6 +178,7 @@
       "lag_days": 1,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 215,
       "first_oos": "2009-01-31",
       "oos_r2": 0.5246,
@@ -172,6 +201,7 @@
       "lag_days": 5,
       "sign_ok": false,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 175,
       "first_oos": "2012-05-31",
       "oos_r2": 0.5122,
@@ -194,6 +224,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": 0.4511,
@@ -216,6 +247,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": 0.4364,
@@ -238,6 +270,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": 0.3951,
@@ -260,16 +293,17 @@
       "lag_days": 1,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
-      "oos_r2": 0.3935,
-      "oos_r2_regime": 0.3625,
+      "oos_r2": 0.3925,
+      "oos_r2_regime": 0.3616,
       "regime_lift": -0.031,
       "regime_coverage": 0.824,
       "hit_rate": 0.79,
       "hit_z": 9.39,
       "hit_big": 0.95,
-      "corr": 0.698,
+      "corr": 0.696,
       "beta_last": -0.1317,
       "beta_median": -0.1334,
       "beta_flips": 0
@@ -282,6 +316,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": 0.349,
@@ -304,6 +339,7 @@
       "lag_days": 5,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 255,
       "first_oos": "2005-09-30",
       "oos_r2": 0.3277,
@@ -326,6 +362,7 @@
       "lag_days": 7,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 255,
       "first_oos": "2005-09-30",
       "oos_r2": 0.3162,
@@ -341,6 +378,29 @@
       "beta_flips": 0
     },
     {
+      "source": "fed_rate",
+      "target": "real_yield_10y",
+      "direction": 1,
+      "confidence": 3,
+      "lag_days": 1,
+      "sign_ok": true,
+      "verdict": "validated",
+      "driver": "yield_2y",
+      "n_oos": 226,
+      "first_oos": "2008-02-29",
+      "oos_r2": 0.3139,
+      "oos_r2_regime": 0.253,
+      "regime_lift": -0.0609,
+      "regime_coverage": 0.761,
+      "hit_rate": 0.732,
+      "hit_z": 6.78,
+      "hit_big": 0.873,
+      "corr": 0.555,
+      "beta_last": 0.5897,
+      "beta_median": 0.5585,
+      "beta_flips": 0
+    },
+    {
       "source": "yield_30y",
       "target": "sec_realestate",
       "direction": -1,
@@ -348,6 +408,7 @@
       "lag_days": 1,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 73,
       "first_oos": "2020-11-30",
       "oos_r2": 0.2782,
@@ -370,6 +431,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": 0.2776,
@@ -392,6 +454,7 @@
       "lag_days": 1,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": 0.2762,
@@ -407,6 +470,29 @@
       "beta_flips": 0
     },
     {
+      "source": "fed_rate",
+      "target": "usdjpy",
+      "direction": 1,
+      "confidence": 2,
+      "lag_days": 3,
+      "sign_ok": true,
+      "verdict": "validated",
+      "driver": "yield_2y",
+      "n_oos": 262,
+      "first_oos": "2005-02-28",
+      "oos_r2": 0.2557,
+      "oos_r2_regime": 0.2461,
+      "regime_lift": -0.0096,
+      "regime_coverage": 0.824,
+      "hit_rate": 0.681,
+      "hit_z": 5.72,
+      "hit_big": 0.906,
+      "corr": 0.546,
+      "beta_last": 0.0495,
+      "beta_median": 0.0401,
+      "beta_flips": 0
+    },
+    {
       "source": "yield_10y",
       "target": "sec_realestate",
       "direction": -1,
@@ -414,6 +500,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 73,
       "first_oos": "2020-11-30",
       "oos_r2": 0.2426,
@@ -436,6 +523,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": 0.2041,
@@ -458,6 +546,7 @@
       "lag_days": 1,
       "sign_ok": false,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 215,
       "first_oos": "2009-01-31",
       "oos_r2": 0.2031,
@@ -480,6 +569,7 @@
       "lag_days": 1,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 226,
       "first_oos": "2008-02-29",
       "oos_r2": 0.1929,
@@ -502,6 +592,7 @@
       "lag_days": 1,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": 0.1882,
@@ -524,6 +615,7 @@
       "lag_days": 1,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 255,
       "first_oos": "2005-09-30",
       "oos_r2": 0.1565,
@@ -546,6 +638,7 @@
       "lag_days": 1,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": 0.1423,
@@ -568,6 +661,7 @@
       "lag_days": 1,
       "sign_ok": true,
       "verdict": "weak",
+      "driver": null,
       "n_oos": 261,
       "first_oos": "2005-02-28",
       "oos_r2": 0.1259,
@@ -590,6 +684,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 261,
       "first_oos": "2005-02-28",
       "oos_r2": 0.1009,
@@ -612,6 +707,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": 0.0956,
@@ -634,6 +730,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": 0.0894,
@@ -656,6 +753,7 @@
       "lag_days": 3,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 255,
       "first_oos": "2005-09-30",
       "oos_r2": 0.0856,
@@ -678,6 +776,7 @@
       "lag_days": 30,
       "sign_ok": true,
       "verdict": "weak",
+      "driver": null,
       "n_oos": 260,
       "first_oos": "2005-03-31",
       "oos_r2": 0.0833,
@@ -693,28 +792,6 @@
       "beta_flips": 0
     },
     {
-      "source": "vix",
-      "target": "sec_tech",
-      "direction": -1,
-      "confidence": 2,
-      "lag_days": 0,
-      "sign_ok": true,
-      "verdict": "validated",
-      "n_oos": 262,
-      "first_oos": "2005-02-28",
-      "oos_r2": 0.0829,
-      "oos_r2_regime": 0.0692,
-      "regime_lift": -0.0137,
-      "regime_coverage": 0.824,
-      "hit_rate": 0.775,
-      "hit_z": 8.9,
-      "hit_big": 0.9,
-      "corr": 0.588,
-      "beta_last": -0.1622,
-      "beta_median": -0.1804,
-      "beta_flips": 0
-    },
-    {
       "source": "wti",
       "target": "yield_10y",
       "direction": 1,
@@ -722,6 +799,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 255,
       "first_oos": "2005-09-30",
       "oos_r2": 0.0791,
@@ -744,6 +822,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 86,
       "first_oos": "2019-10-31",
       "oos_r2": 0.0777,
@@ -759,6 +838,52 @@
       "beta_flips": 0
     },
     {
+      "source": "vix",
+      "target": "sec_tech",
+      "direction": -1,
+      "confidence": 2,
+      "lag_days": 0,
+      "sign_ok": true,
+      "verdict": "validated",
+      "driver": null,
+      "n_oos": 262,
+      "first_oos": "2005-02-28",
+      "oos_r2": 0.076,
+      "oos_r2_regime": 0.0623,
+      "regime_lift": -0.0137,
+      "regime_coverage": 0.824,
+      "hit_rate": 0.775,
+      "hit_z": 8.9,
+      "hit_big": 0.9,
+      "corr": 0.582,
+      "beta_last": -0.1622,
+      "beta_median": -0.1804,
+      "beta_flips": 0
+    },
+    {
+      "source": "fed_rate",
+      "target": "dxy",
+      "direction": 1,
+      "confidence": 2,
+      "lag_days": 3,
+      "sign_ok": true,
+      "verdict": "validated",
+      "driver": "yield_2y",
+      "n_oos": 262,
+      "first_oos": "2005-02-28",
+      "oos_r2": 0.0754,
+      "oos_r2_regime": 0.0658,
+      "regime_lift": -0.0096,
+      "regime_coverage": 0.824,
+      "hit_rate": 0.601,
+      "hit_z": 3.18,
+      "hit_big": 0.66,
+      "corr": 0.258,
+      "beta_last": 0.0236,
+      "beta_median": 0.0164,
+      "beta_flips": 0
+    },
+    {
       "source": "cpi",
       "target": "fed_rate",
       "direction": 1,
@@ -766,6 +891,7 @@
       "lag_days": 30,
       "sign_ok": true,
       "verdict": "weak",
+      "driver": null,
       "n_oos": 260,
       "first_oos": "2005-03-31",
       "oos_r2": 0.0656,
@@ -788,6 +914,7 @@
       "lag_days": 7,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 261,
       "first_oos": "2005-02-28",
       "oos_r2": 0.0645,
@@ -803,28 +930,6 @@
       "beta_flips": 0
     },
     {
-      "source": "vix",
-      "target": "bitcoin",
-      "direction": -1,
-      "confidence": 2,
-      "lag_days": 0,
-      "sign_ok": true,
-      "verdict": "validated",
-      "n_oos": 86,
-      "first_oos": "2019-10-31",
-      "oos_r2": 0.0594,
-      "oos_r2_regime": -0.0255,
-      "regime_lift": -0.0849,
-      "regime_coverage": 0.605,
-      "hit_rate": 0.616,
-      "hit_z": 2.16,
-      "hit_big": 0.636,
-      "corr": 0.333,
-      "beta_last": -0.1661,
-      "beta_median": -0.1479,
-      "beta_flips": 0
-    },
-    {
       "source": "yield_2y",
       "target": "yield_curve",
       "direction": -1,
@@ -832,6 +937,7 @@
       "lag_days": 1,
       "sign_ok": true,
       "verdict": "weak",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": 0.0558,
@@ -847,6 +953,52 @@
       "beta_flips": 0
     },
     {
+      "source": "vix",
+      "target": "bitcoin",
+      "direction": -1,
+      "confidence": 2,
+      "lag_days": 0,
+      "sign_ok": true,
+      "verdict": "validated",
+      "driver": null,
+      "n_oos": 86,
+      "first_oos": "2019-10-31",
+      "oos_r2": 0.0551,
+      "oos_r2_regime": -0.0298,
+      "regime_lift": -0.0849,
+      "regime_coverage": 0.605,
+      "hit_rate": 0.616,
+      "hit_z": 2.16,
+      "hit_big": 0.619,
+      "corr": 0.321,
+      "beta_last": -0.1661,
+      "beta_median": -0.1479,
+      "beta_flips": 0
+    },
+    {
+      "source": "fed_rate",
+      "target": "eurusd",
+      "direction": -1,
+      "confidence": 2,
+      "lag_days": 3,
+      "sign_ok": true,
+      "verdict": "validated",
+      "driver": "yield_2y",
+      "n_oos": 215,
+      "first_oos": "2009-01-31",
+      "oos_r2": 0.0543,
+      "oos_r2_regime": 0.0268,
+      "regime_lift": -0.0276,
+      "regime_coverage": 0.777,
+      "hit_rate": 0.589,
+      "hit_z": 2.53,
+      "hit_big": 0.68,
+      "corr": 0.239,
+      "beta_last": -0.0212,
+      "beta_median": -0.0119,
+      "beta_flips": 0
+    },
+    {
       "source": "dxy",
       "target": "wti",
       "direction": -1,
@@ -854,6 +1006,7 @@
       "lag_days": 1,
       "sign_ok": true,
       "verdict": "validated",
+      "driver": null,
       "n_oos": 255,
       "first_oos": "2005-09-30",
       "oos_r2": 0.0534,
@@ -876,6 +1029,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "weak",
+      "driver": null,
       "n_oos": 255,
       "first_oos": "2005-09-30",
       "oos_r2": 0.0522,
@@ -898,6 +1052,7 @@
       "lag_days": 7,
       "sign_ok": true,
       "verdict": "weak",
+      "driver": null,
       "n_oos": 261,
       "first_oos": "2005-02-28",
       "oos_r2": 0.0366,
@@ -913,6 +1068,29 @@
       "beta_flips": 13
     },
     {
+      "source": "fed_rate",
+      "target": "xauusd",
+      "direction": -1,
+      "confidence": 2,
+      "lag_days": 3,
+      "sign_ok": true,
+      "verdict": "validated",
+      "driver": "yield_2y",
+      "n_oos": 255,
+      "first_oos": "2005-09-30",
+      "oos_r2": 0.0283,
+      "oos_r2_regime": 0.0058,
+      "regime_lift": -0.0225,
+      "regime_coverage": 0.831,
+      "hit_rate": 0.631,
+      "hit_z": 4.06,
+      "hit_big": 0.74,
+      "corr": 0.27,
+      "beta_last": -0.0479,
+      "beta_median": -0.036,
+      "beta_flips": 0
+    },
+    {
       "source": "us_retail_spending",
       "target": "consumer_sent",
       "direction": 1,
@@ -920,6 +1098,7 @@
       "lag_days": 7,
       "sign_ok": true,
       "verdict": "weak",
+      "driver": null,
       "n_oos": 261,
       "first_oos": "2005-02-28",
       "oos_r2": 0.0158,
@@ -935,28 +1114,6 @@
       "beta_flips": 1
     },
     {
-      "source": "fed_rate",
-      "target": "eurusd",
-      "direction": -1,
-      "confidence": 2,
-      "lag_days": 3,
-      "sign_ok": false,
-      "verdict": "fails",
-      "n_oos": 214,
-      "first_oos": "2009-01-31",
-      "oos_r2": 0.0093,
-      "oos_r2_regime": -0.0678,
-      "regime_lift": -0.0771,
-      "regime_coverage": 0.78,
-      "hit_rate": 0.552,
-      "hit_z": 1.25,
-      "hit_big": 0.524,
-      "corr": 0.012,
-      "beta_last": 0.0084,
-      "beta_median": 0.01,
-      "beta_flips": 0
-    },
-    {
       "source": "sec_realestate",
       "target": "housing",
       "direction": 1,
@@ -964,6 +1121,7 @@
       "lag_days": 30,
       "sign_ok": true,
       "verdict": "weak",
+      "driver": null,
       "n_oos": 71,
       "first_oos": "2020-12-31",
       "oos_r2": 0.0088,
@@ -986,6 +1144,7 @@
       "lag_days": 120,
       "sign_ok": false,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 168,
       "first_oos": "2012-11-30",
       "oos_r2": 0.0061,
@@ -1001,28 +1160,6 @@
       "beta_flips": 0
     },
     {
-      "source": "fed_rate",
-      "target": "yield_10y",
-      "direction": 1,
-      "confidence": 2,
-      "lag_days": 7,
-      "sign_ok": true,
-      "verdict": "weak",
-      "n_oos": 261,
-      "first_oos": "2005-02-28",
-      "oos_r2": 0.0059,
-      "oos_r2_regime": -0.0574,
-      "regime_lift": -0.0633,
-      "regime_coverage": 0.828,
-      "hit_rate": 0.495,
-      "hit_z": -0.15,
-      "hit_big": 0.6,
-      "corr": -0.004,
-      "beta_last": 0.1379,
-      "beta_median": 0.0611,
-      "beta_flips": 1
-    },
-    {
       "source": "housing",
       "target": "sec_financials",
       "direction": 1,
@@ -1030,6 +1167,7 @@
       "lag_days": 30,
       "sign_ok": true,
       "verdict": "weak",
+      "driver": null,
       "n_oos": 260,
       "first_oos": "2005-03-31",
       "oos_r2": 0.0033,
@@ -1046,47 +1184,26 @@
     },
     {
       "source": "fed_rate",
-      "target": "dxy",
-      "direction": 1,
-      "confidence": 2,
-      "lag_days": 3,
-      "sign_ok": false,
-      "verdict": "fails",
-      "n_oos": 261,
-      "first_oos": "2005-02-28",
-      "oos_r2": 0.0026,
-      "oos_r2_regime": -0.1008,
-      "regime_lift": -0.1034,
-      "regime_coverage": 0.828,
-      "hit_rate": 0.516,
-      "hit_z": 0.44,
-      "hit_big": 0.48,
-      "corr": -0.027,
-      "beta_last": -0.0081,
-      "beta_median": -0.0115,
-      "beta_flips": 0
-    },
-    {
-      "source": "fed_rate",
-      "target": "usdjpy",
-      "direction": 1,
-      "confidence": 2,
-      "lag_days": 3,
+      "target": "housing",
+      "direction": -1,
+      "confidence": 3,
+      "lag_days": 60,
       "sign_ok": true,
-      "verdict": "fails",
-      "n_oos": 261,
-      "first_oos": "2005-02-28",
-      "oos_r2": -0.0003,
-      "oos_r2_regime": -0.0445,
-      "regime_lift": -0.0442,
-      "regime_coverage": 0.828,
-      "hit_rate": 0.473,
-      "hit_z": -0.74,
-      "hit_big": 0.5,
-      "corr": 0.033,
-      "beta_last": 0.0139,
-      "beta_median": 0.0178,
-      "beta_flips": 1
+      "verdict": "weak",
+      "driver": "yield_2y",
+      "n_oos": 258,
+      "first_oos": "2005-05-31",
+      "oos_r2": 0.0028,
+      "oos_r2_regime": -0.0205,
+      "regime_lift": -0.0233,
+      "regime_coverage": 0.833,
+      "hit_rate": 0.492,
+      "hit_z": -0.26,
+      "hit_big": 0.471,
+      "corr": -0.021,
+      "beta_last": -0.0153,
+      "beta_median": -0.0108,
+      "beta_flips": 13
     },
     {
       "source": "wti",
@@ -1096,6 +1213,7 @@
       "lag_days": 7,
       "sign_ok": false,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 254,
       "first_oos": "2005-09-30",
       "oos_r2": -0.0015,
@@ -1112,25 +1230,26 @@
     },
     {
       "source": "fed_rate",
-      "target": "housing",
+      "target": "gbpusd",
       "direction": -1,
-      "confidence": 3,
-      "lag_days": 60,
+      "confidence": 2,
+      "lag_days": 3,
       "sign_ok": false,
       "verdict": "fails",
-      "n_oos": 258,
-      "first_oos": "2005-05-31",
-      "oos_r2": -0.0021,
-      "oos_r2_regime": 0.003,
-      "regime_lift": 0.005,
-      "regime_coverage": 0.833,
+      "driver": "yield_2y",
+      "n_oos": 215,
+      "first_oos": "2009-01-31",
+      "oos_r2": -0.0017,
+      "oos_r2_regime": -0.0767,
+      "regime_lift": -0.075,
+      "regime_coverage": 0.777,
       "hit_rate": 0.5,
       "hit_z": 0.0,
-      "hit_big": 0.54,
-      "corr": -0.102,
-      "beta_last": -0.0138,
-      "beta_median": 0.0168,
-      "beta_flips": 5
+      "hit_big": 0.6,
+      "corr": -0.007,
+      "beta_last": -0.0064,
+      "beta_median": 0.0132,
+      "beta_flips": 1
     },
     {
       "source": "housing",
@@ -1140,6 +1259,7 @@
       "lag_days": 60,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 258,
       "first_oos": "2005-05-31",
       "oos_r2": -0.0024,
@@ -1162,6 +1282,7 @@
       "lag_days": 7,
       "sign_ok": false,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 261,
       "first_oos": "2005-02-28",
       "oos_r2": -0.0044,
@@ -1184,6 +1305,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": -0.0046,
@@ -1206,6 +1328,7 @@
       "lag_days": 45,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 252,
       "first_oos": "2005-11-30",
       "oos_r2": -0.0061,
@@ -1228,6 +1351,7 @@
       "lag_days": 7,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 261,
       "first_oos": "2005-02-28",
       "oos_r2": -0.0067,
@@ -1250,6 +1374,7 @@
       "lag_days": 90,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 254,
       "first_oos": "2005-06-30",
       "oos_r2": -0.0077,
@@ -1272,6 +1397,7 @@
       "lag_days": 1,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 86,
       "first_oos": "2019-10-31",
       "oos_r2": -0.0079,
@@ -1294,19 +1420,20 @@
       "lag_days": 30,
       "sign_ok": true,
       "verdict": "fails",
-      "n_oos": 260,
+      "driver": "yield_2y",
+      "n_oos": 261,
       "first_oos": "2005-03-31",
-      "oos_r2": -0.0135,
-      "oos_r2_regime": -0.0932,
-      "regime_lift": -0.0796,
-      "regime_coverage": 0.831,
-      "hit_rate": 0.492,
-      "hit_z": -0.22,
-      "hit_big": 0.46,
-      "corr": 0.051,
-      "beta_last": 0.0282,
-      "beta_median": 0.0819,
-      "beta_flips": 0
+      "oos_r2": -0.0107,
+      "oos_r2_regime": -0.0253,
+      "regime_lift": -0.0146,
+      "regime_coverage": 0.828,
+      "hit_rate": 0.49,
+      "hit_z": -0.32,
+      "hit_big": 0.472,
+      "corr": -0.05,
+      "beta_last": 0.0145,
+      "beta_median": 0.0143,
+      "beta_flips": 3
     },
     {
       "source": "brent_crude",
@@ -1316,6 +1443,7 @@
       "lag_days": 14,
       "sign_ok": false,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 170,
       "first_oos": "2012-09-30",
       "oos_r2": -0.0139,
@@ -1338,6 +1466,7 @@
       "lag_days": 30,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 257,
       "first_oos": "2005-03-31",
       "oos_r2": -0.0154,
@@ -1360,6 +1489,7 @@
       "lag_days": 1,
       "sign_ok": false,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 261,
       "first_oos": "2005-02-28",
       "oos_r2": -0.0169,
@@ -1375,50 +1505,6 @@
       "beta_flips": 8
     },
     {
-      "source": "fed_rate",
-      "target": "gbpusd",
-      "direction": -1,
-      "confidence": 2,
-      "lag_days": 3,
-      "sign_ok": false,
-      "verdict": "fails",
-      "n_oos": 214,
-      "first_oos": "2009-01-31",
-      "oos_r2": -0.0171,
-      "oos_r2_regime": -0.0595,
-      "regime_lift": -0.0424,
-      "regime_coverage": 0.78,
-      "hit_rate": 0.476,
-      "hit_z": -0.59,
-      "hit_big": 0.5,
-      "corr": -0.0,
-      "beta_last": 0.0208,
-      "beta_median": 0.0384,
-      "beta_flips": 0
-    },
-    {
-      "source": "fed_rate",
-      "target": "real_yield_10y",
-      "direction": 1,
-      "confidence": 3,
-      "lag_days": 1,
-      "sign_ok": false,
-      "verdict": "fails",
-      "n_oos": 225,
-      "first_oos": "2008-02-29",
-      "oos_r2": -0.0185,
-      "oos_r2_regime": -0.1047,
-      "regime_lift": -0.0862,
-      "regime_coverage": 0.764,
-      "hit_rate": 0.513,
-      "hit_z": 0.32,
-      "hit_big": 0.471,
-      "corr": -0.131,
-      "beta_last": 0.0682,
-      "beta_median": -0.0463,
-      "beta_flips": 2
-    },
-    {
       "source": "yield_curve",
       "target": "sec_financials",
       "direction": 1,
@@ -1426,6 +1512,7 @@
       "lag_days": 60,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 259,
       "first_oos": "2005-05-31",
       "oos_r2": -0.0257,
@@ -1448,6 +1535,7 @@
       "lag_days": 30,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 261,
       "first_oos": "2005-03-31",
       "oos_r2": -0.0285,
@@ -1463,28 +1551,6 @@
       "beta_flips": 1
     },
     {
-      "source": "fed_rate",
-      "target": "sec_tech",
-      "direction": -1,
-      "confidence": 2,
-      "lag_days": 5,
-      "sign_ok": false,
-      "verdict": "fails",
-      "n_oos": 261,
-      "first_oos": "2005-02-28",
-      "oos_r2": -0.0292,
-      "oos_r2_regime": -0.1031,
-      "regime_lift": -0.0739,
-      "regime_coverage": 0.828,
-      "hit_rate": 0.533,
-      "hit_z": 0.88,
-      "hit_big": 0.5,
-      "corr": -0.029,
-      "beta_last": 0.0235,
-      "beta_median": 0.0322,
-      "beta_flips": 1
-    },
-    {
       "source": "consumer_sent",
       "target": "spx",
       "direction": 1,
@@ -1492,6 +1558,7 @@
       "lag_days": 14,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 260,
       "first_oos": "2005-03-31",
       "oos_r2": -0.0301,
@@ -1508,47 +1575,26 @@
     },
     {
       "source": "fed_rate",
-      "target": "hy_spreads",
+      "target": "sec_tech",
       "direction": -1,
       "confidence": 2,
-      "lag_days": 14,
+      "lag_days": 5,
       "sign_ok": false,
       "verdict": "fails",
-      "n_oos": 173,
-      "first_oos": "2012-06-30",
-      "oos_r2": -0.0315,
-      "oos_r2_regime": -0.056,
-      "regime_lift": -0.0245,
-      "regime_coverage": 0.711,
-      "hit_rate": 0.532,
-      "hit_z": 0.66,
-      "hit_big": 0.577,
-      "corr": 0.089,
-      "beta_last": -0.0155,
-      "beta_median": 0.0003,
-      "beta_flips": 5
-    },
-    {
-      "source": "fed_rate",
-      "target": "xauusd",
-      "direction": -1,
-      "confidence": 2,
-      "lag_days": 3,
-      "sign_ok": false,
-      "verdict": "fails",
-      "n_oos": 254,
-      "first_oos": "2005-09-30",
-      "oos_r2": -0.0442,
-      "oos_r2_regime": -0.1091,
-      "regime_lift": -0.0649,
-      "regime_coverage": 0.835,
-      "hit_rate": 0.508,
-      "hit_z": 0.23,
-      "hit_big": 0.46,
-      "corr": -0.133,
-      "beta_last": -0.0065,
-      "beta_median": 0.0133,
-      "beta_flips": 5
+      "driver": "yield_2y",
+      "n_oos": 262,
+      "first_oos": "2005-02-28",
+      "oos_r2": -0.0565,
+      "oos_r2_regime": -0.0651,
+      "regime_lift": -0.0087,
+      "regime_coverage": 0.824,
+      "hit_rate": 0.524,
+      "hit_z": 0.76,
+      "hit_big": 0.66,
+      "corr": 0.152,
+      "beta_last": 0.062,
+      "beta_median": 0.1143,
+      "beta_flips": 0
     },
     {
       "source": "cpi",
@@ -1558,6 +1604,7 @@
       "lag_days": 14,
       "sign_ok": false,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 253,
       "first_oos": "2005-10-31",
       "oos_r2": -0.0654,
@@ -1573,6 +1620,29 @@
       "beta_flips": 0
     },
     {
+      "source": "fed_rate",
+      "target": "hy_spreads",
+      "direction": -1,
+      "confidence": 2,
+      "lag_days": 14,
+      "sign_ok": true,
+      "verdict": "fails",
+      "driver": "yield_2y",
+      "n_oos": 174,
+      "first_oos": "2012-06-30",
+      "oos_r2": -0.0657,
+      "oos_r2_regime": -0.0569,
+      "regime_lift": 0.0087,
+      "regime_coverage": 0.707,
+      "hit_rate": 0.467,
+      "hit_z": -0.86,
+      "hit_big": 0.51,
+      "corr": -0.018,
+      "beta_last": -0.0051,
+      "beta_median": -0.0147,
+      "beta_flips": 0
+    },
+    {
       "source": "yield_30y",
       "target": "hy_spreads",
       "direction": 1,
@@ -1580,6 +1650,7 @@
       "lag_days": 5,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 175,
       "first_oos": "2012-05-31",
       "oos_r2": -0.0735,
@@ -1602,6 +1673,7 @@
       "lag_days": 5,
       "sign_ok": false,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": -0.0838,
@@ -1624,6 +1696,7 @@
       "lag_days": 1,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 261,
       "first_oos": "2005-02-28",
       "oos_r2": -0.0896,
@@ -1646,6 +1719,7 @@
       "lag_days": 0,
       "sign_ok": false,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 262,
       "first_oos": "2005-02-28",
       "oos_r2": -0.1071,
@@ -1668,6 +1742,7 @@
       "lag_days": 365,
       "sign_ok": false,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 241,
       "first_oos": "2006-07-31",
       "oos_r2": -0.1172,
@@ -1690,6 +1765,7 @@
       "lag_days": 90,
       "sign_ok": false,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 167,
       "first_oos": "2012-09-30",
       "oos_r2": -0.1221,
@@ -1712,6 +1788,7 @@
       "lag_days": 90,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 254,
       "first_oos": "2005-06-30",
       "oos_r2": -0.1351,
@@ -1734,6 +1811,7 @@
       "lag_days": 60,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 255,
       "first_oos": "2005-05-31",
       "oos_r2": -0.1419,
@@ -1756,6 +1834,7 @@
       "lag_days": 30,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 253,
       "first_oos": "2005-10-31",
       "oos_r2": -0.1523,
@@ -1778,6 +1857,7 @@
       "lag_days": 30,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 260,
       "first_oos": "2005-03-31",
       "oos_r2": -0.2736,
@@ -1800,6 +1880,7 @@
       "lag_days": 0,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 261,
       "first_oos": "2005-02-28",
       "oos_r2": -1.0435,
@@ -1822,6 +1903,7 @@
       "lag_days": 30,
       "sign_ok": true,
       "verdict": "fails",
+      "driver": null,
       "n_oos": 260,
       "first_oos": "2005-03-31",
       "oos_r2": -2.2764,
@@ -1878,7 +1960,7 @@
             "vix",
             "bitcoin"
           ],
-          "predicted": -11.424,
+          "predicted": -10.25,
           "unit": "%",
           "empirical": false,
           "scored": false
@@ -1904,7 +1986,7 @@
             "bitcoin",
             "ethereum"
           ],
-          "predicted": -0.914,
+          "predicted": -1.085,
           "unit": "%",
           "empirical": false,
           "scored": false
@@ -1917,7 +1999,7 @@
             "bitcoin",
             "coinbase_stock"
           ],
-          "predicted": -0.914,
+          "predicted": -0.998,
           "unit": "%",
           "empirical": false,
           "scored": false
@@ -1930,7 +2012,7 @@
             "bitcoin",
             "crypto_etf_flows"
           ],
-          "predicted": -0.914,
+          "predicted": -0.82,
           "unit": "%",
           "empirical": false,
           "scored": false
@@ -2002,7 +2084,7 @@
       "betas_through": "2018-09-30",
       "source_move": 100.96,
       "unit": "%",
-      "n_affected": 8,
+      "n_affected": 7,
       "affected": [
         {
           "node": "bitcoin",
@@ -2061,7 +2143,7 @@
             "bitcoin",
             "ethereum"
           ],
-          "predicted": -1.162,
+          "predicted": -1.537,
           "unit": "%",
           "empirical": false,
           "scored": true
@@ -2074,7 +2156,7 @@
             "bitcoin",
             "coinbase_stock"
           ],
-          "predicted": -1.162,
+          "predicted": -1.415,
           "unit": "%",
           "empirical": false,
           "scored": false
@@ -2091,25 +2173,11 @@
           "unit": "%",
           "empirical": false,
           "scored": false
-        },
-        {
-          "node": "gdp",
-          "n_hops": 3,
-          "path": [
-            "vix",
-            "spx",
-            "consumer_sent",
-            "gdp"
-          ],
-          "predicted": -0.231,
-          "unit": "%",
-          "empirical": false,
-          "scored": true
         }
       ],
-      "n_scored": 6,
+      "n_scored": 5,
       "n_empirical": 4,
-      "hit_rate_all": 0.833,
+      "hit_rate_all": 1.0,
       "hit_rate_empirical": 1.0,
       "by_hop": {
         "1": {
@@ -2119,13 +2187,9 @@
         "2": {
           "n": 2,
           "hit_rate": 1.0
-        },
-        "3": {
-          "n": 1,
-          "hit_rate": 0.0
         }
       },
-      "corr_pred_realised": 0.429,
+      "corr_pred_realised": 0.234,
       "median_scale": 0.74,
       "nodes": [
         {
@@ -2144,7 +2208,7 @@
         {
           "node": "ethereum",
           "n_hops": 2,
-          "predicted": -1.162,
+          "predicted": -1.537,
           "realised": -40.049,
           "unit": "%",
           "empirical": false,
@@ -2194,21 +2258,6 @@
             "spx",
             "consumer_sent"
           ]
-        },
-        {
-          "node": "gdp",
-          "n_hops": 3,
-          "predicted": -0.231,
-          "realised": 0.573,
-          "unit": "%",
-          "empirical": false,
-          "sign_hit": false,
-          "path": [
-            "vix",
-            "spx",
-            "consumer_sent",
-            "gdp"
-          ]
         }
       ]
     },
@@ -2219,7 +2268,7 @@
       "betas_through": "2020-01-31",
       "source_move": 146.38,
       "unit": "%",
-      "n_affected": 8,
+      "n_affected": 7,
       "affected": [
         {
           "node": "sec_tech",
@@ -2252,7 +2301,7 @@
             "vix",
             "bitcoin"
           ],
-          "predicted": -11.71,
+          "predicted": -10.507,
           "unit": "%",
           "empirical": false,
           "scored": true
@@ -2265,7 +2314,7 @@
             "bitcoin",
             "ethereum"
           ],
-          "predicted": -10.146,
+          "predicted": -9.104,
           "unit": "%",
           "empirical": false,
           "scored": true
@@ -2291,7 +2340,7 @@
             "bitcoin",
             "coinbase_stock"
           ],
-          "predicted": -0.937,
+          "predicted": -1.023,
           "unit": "%",
           "empirical": false,
           "scored": false
@@ -2304,24 +2353,10 @@
             "bitcoin",
             "crypto_etf_flows"
           ],
-          "predicted": -0.937,
+          "predicted": -0.841,
           "unit": "%",
           "empirical": false,
           "scored": false
-        },
-        {
-          "node": "gdp",
-          "n_hops": 3,
-          "path": [
-            "vix",
-            "spx",
-            "consumer_sent",
-            "gdp"
-          ],
-          "predicted": -0.342,
-          "unit": "%",
-          "empirical": false,
-          "scored": true
         }
       ],
       "n_scored": 5,
@@ -2338,13 +2373,13 @@
           "hit_rate": 1.0
         }
       },
-      "corr_pred_realised": 0.238,
+      "corr_pred_realised": 0.162,
       "median_scale": 0.72,
       "nodes": [
         {
           "node": "bitcoin",
           "n_hops": 1,
-          "predicted": -11.71,
+          "predicted": -10.507,
           "realised": -33.16,
           "unit": "%",
           "empirical": false,
@@ -2370,7 +2405,7 @@
         {
           "node": "ethereum",
           "n_hops": 2,
-          "predicted": -10.146,
+          "predicted": -9.104,
           "realised": -17.204,
           "unit": "%",
           "empirical": false,
@@ -2407,21 +2442,6 @@
             "spx",
             "consumer_sent"
           ]
-        },
-        {
-          "node": "gdp",
-          "n_hops": 3,
-          "predicted": -0.342,
-          "realised": 0.0,
-          "unit": "%",
-          "empirical": false,
-          "sign_hit": null,
-          "path": [
-            "vix",
-            "spx",
-            "consumer_sent",
-            "gdp"
-          ]
         }
       ]
     },
@@ -2432,7 +2452,7 @@
       "betas_through": "2022-02-28",
       "source_move": 297.0,
       "unit": "bps",
-      "n_affected": 7,
+      "n_affected": 3,
       "affected": [
         {
           "node": "yield_curve",
@@ -2447,19 +2467,6 @@
           "scored": true
         },
         {
-          "node": "gdp",
-          "n_hops": 2,
-          "path": [
-            "yield_2y",
-            "yield_curve",
-            "gdp"
-          ],
-          "predicted": -3.542,
-          "unit": "%",
-          "empirical": false,
-          "scored": true
-        },
-        {
           "node": "sec_financials",
           "n_hops": 2,
           "path": [
@@ -2467,70 +2474,26 @@
             "yield_curve",
             "sec_financials"
           ],
-          "predicted": -3.542,
+          "predicted": -1.243,
           "unit": "%",
           "empirical": false,
           "scored": true
         },
         {
-          "node": "consumer_sent",
-          "n_hops": 4,
+          "node": "gdp",
+          "n_hops": 2,
           "path": [
             "yield_2y",
             "yield_curve",
-            "gdp",
-            "nfp",
-            "consumer_sent"
+            "gdp"
           ],
-          "predicted": -0.318,
+          "predicted": -0.2,
           "unit": "%",
           "empirical": false,
           "scored": true
-        },
-        {
-          "node": "nfp",
-          "n_hops": 3,
-          "path": [
-            "yield_2y",
-            "yield_curve",
-            "gdp",
-            "nfp"
-          ],
-          "predicted": -0.283,
-          "unit": "%",
-          "empirical": false,
-          "scored": true
-        },
-        {
-          "node": "spx",
-          "n_hops": 3,
-          "path": [
-            "yield_2y",
-            "yield_curve",
-            "gdp",
-            "spx"
-          ],
-          "predicted": -0.283,
-          "unit": "%",
-          "empirical": false,
-          "scored": true
-        },
-        {
-          "node": "fed",
-          "n_hops": 3,
-          "path": [
-            "yield_2y",
-            "yield_curve",
-            "gdp",
-            "fed"
-          ],
-          "predicted": -0.283,
-          "unit": "%",
-          "empirical": false,
-          "scored": false
         }
       ],
-      "n_scored": 6,
+      "n_scored": 3,
       "n_empirical": 1,
       "hit_rate_all": 0.667,
       "hit_rate_empirical": 1.0,
@@ -2542,17 +2505,9 @@
         "2": {
           "n": 2,
           "hit_rate": 0.5
-        },
-        "3": {
-          "n": 2,
-          "hit_rate": 0.5
-        },
-        "4": {
-          "n": 1,
-          "hit_rate": 1.0
         }
       },
-      "corr_pred_realised": 0.98,
+      "corr_pred_realised": null,
       "median_scale": 0.48,
       "nodes": [
         {
@@ -2569,24 +2524,9 @@
           ]
         },
         {
-          "node": "spx",
-          "n_hops": 3,
-          "predicted": -0.283,
-          "realised": -10.612,
-          "unit": "%",
-          "empirical": false,
-          "sign_hit": true,
-          "path": [
-            "yield_2y",
-            "yield_curve",
-            "gdp",
-            "spx"
-          ]
-        },
-        {
           "node": "sec_financials",
           "n_hops": 2,
-          "predicted": -3.542,
+          "predicted": -1.243,
           "realised": -7.019,
           "unit": "%",
           "empirical": false,
@@ -2600,7 +2540,7 @@
         {
           "node": "gdp",
           "n_hops": 2,
-          "predicted": -3.542,
+          "predicted": -0.2,
           "realised": 5.88,
           "unit": "%",
           "empirical": false,
@@ -2609,37 +2549,6 @@
             "yield_2y",
             "yield_curve",
             "gdp"
-          ]
-        },
-        {
-          "node": "nfp",
-          "n_hops": 3,
-          "predicted": -0.283,
-          "realised": 2.308,
-          "unit": "%",
-          "empirical": false,
-          "sign_hit": false,
-          "path": [
-            "yield_2y",
-            "yield_curve",
-            "gdp",
-            "nfp"
-          ]
-        },
-        {
-          "node": "consumer_sent",
-          "n_hops": 4,
-          "predicted": -0.318,
-          "realised": -1.422,
-          "unit": "%",
-          "empirical": false,
-          "sign_hit": true,
-          "path": [
-            "yield_2y",
-            "yield_curve",
-            "gdp",
-            "nfp",
-            "consumer_sent"
           ]
         }
       ]
@@ -2651,7 +2560,7 @@
       "betas_through": "2021-12-31",
       "source_move": 256.5,
       "unit": "bps",
-      "n_affected": 19,
+      "n_affected": 17,
       "affected": [
         {
           "node": "real_yield_10y",
@@ -2678,42 +2587,6 @@
           "scored": true
         },
         {
-          "node": "sec_tech",
-          "n_hops": 1,
-          "path": [
-            "yield_10y",
-            "sec_tech"
-          ],
-          "predicted": -20.52,
-          "unit": "%",
-          "empirical": false,
-          "scored": true
-        },
-        {
-          "node": "sec_realestate",
-          "n_hops": 1,
-          "path": [
-            "yield_10y",
-            "sec_realestate"
-          ],
-          "predicted": -20.52,
-          "unit": "%",
-          "empirical": false,
-          "scored": true
-        },
-        {
-          "node": "sec_utilities",
-          "n_hops": 1,
-          "path": [
-            "yield_10y",
-            "sec_utilities"
-          ],
-          "predicted": -20.52,
-          "unit": "%",
-          "empirical": false,
-          "scored": true
-        },
-        {
           "node": "xauusd",
           "n_hops": 2,
           "path": [
@@ -2724,19 +2597,6 @@
           "predicted": -11.603,
           "unit": "%",
           "empirical": true,
-          "scored": true
-        },
-        {
-          "node": "bitcoin",
-          "n_hops": 2,
-          "path": [
-            "yield_10y",
-            "real_yield_10y",
-            "bitcoin"
-          ],
-          "predicted": -10.024,
-          "unit": "%",
-          "empirical": false,
           "scored": true
         },
         {
@@ -2766,14 +2626,14 @@
           "scored": false
         },
         {
-          "node": "spx",
+          "node": "bitcoin",
           "n_hops": 2,
           "path": [
             "yield_10y",
-            "sec_tech",
-            "spx"
+            "real_yield_10y",
+            "bitcoin"
           ],
-          "predicted": -9.303,
+          "predicted": -9.219,
           "unit": "%",
           "empirical": false,
           "scored": true
@@ -2787,20 +2647,56 @@
             "bitcoin",
             "ethereum"
           ],
-          "predicted": -7.907,
+          "predicted": -7.272,
           "unit": "%",
           "empirical": false,
           "scored": true
         },
         {
-          "node": "gdp",
+          "node": "sec_tech",
+          "n_hops": 1,
+          "path": [
+            "yield_10y",
+            "sec_tech"
+          ],
+          "predicted": -5.325,
+          "unit": "%",
+          "empirical": false,
+          "scored": true
+        },
+        {
+          "node": "sec_realestate",
+          "n_hops": 1,
+          "path": [
+            "yield_10y",
+            "sec_realestate"
+          ],
+          "predicted": -3.905,
+          "unit": "%",
+          "empirical": false,
+          "scored": true
+        },
+        {
+          "node": "sec_utilities",
+          "n_hops": 1,
+          "path": [
+            "yield_10y",
+            "sec_utilities"
+          ],
+          "predicted": -3.525,
+          "unit": "%",
+          "empirical": false,
+          "scored": true
+        },
+        {
+          "node": "spx",
           "n_hops": 2,
           "path": [
             "yield_10y",
-            "yield_curve",
-            "gdp"
+            "sec_tech",
+            "spx"
           ],
-          "predicted": 5.635,
+          "predicted": -2.414,
           "unit": "%",
           "empirical": false,
           "scored": true
@@ -2813,34 +2709,7 @@
             "yield_curve",
             "sec_financials"
           ],
-          "predicted": 5.635,
-          "unit": "%",
-          "empirical": false,
-          "scored": true
-        },
-        {
-          "node": "consumer_sent",
-          "n_hops": 3,
-          "path": [
-            "yield_10y",
-            "sec_tech",
-            "spx",
-            "consumer_sent"
-          ],
-          "predicted": -2.919,
-          "unit": "%",
-          "empirical": false,
-          "scored": true
-        },
-        {
-          "node": "housing",
-          "n_hops": 2,
-          "path": [
-            "yield_10y",
-            "sec_realestate",
-            "housing"
-          ],
-          "predicted": -1.642,
+          "predicted": 1.977,
           "unit": "%",
           "empirical": false,
           "scored": true
@@ -2854,7 +2723,7 @@
             "bitcoin",
             "coinbase_stock"
           ],
-          "predicted": -0.802,
+          "predicted": -0.898,
           "unit": "%",
           "empirical": false,
           "scored": true
@@ -2874,37 +2743,49 @@
           "scored": false
         },
         {
-          "node": "nfp",
+          "node": "consumer_sent",
           "n_hops": 3,
           "path": [
             "yield_10y",
-            "yield_curve",
-            "gdp",
-            "nfp"
+            "sec_tech",
+            "spx",
+            "consumer_sent"
           ],
-          "predicted": 0.451,
+          "predicted": -0.757,
           "unit": "%",
           "empirical": false,
           "scored": true
         },
         {
-          "node": "fed",
-          "n_hops": 3,
+          "node": "housing",
+          "n_hops": 2,
+          "path": [
+            "yield_10y",
+            "sec_realestate",
+            "housing"
+          ],
+          "predicted": -0.536,
+          "unit": "%",
+          "empirical": false,
+          "scored": true
+        },
+        {
+          "node": "gdp",
+          "n_hops": 2,
           "path": [
             "yield_10y",
             "yield_curve",
-            "gdp",
-            "fed"
+            "gdp"
           ],
-          "predicted": 0.451,
+          "predicted": 0.319,
           "unit": "%",
           "empirical": false,
-          "scored": false
+          "scored": true
         }
       ],
-      "n_scored": 15,
+      "n_scored": 14,
       "n_empirical": 3,
-      "hit_rate_all": 0.867,
+      "hit_rate_all": 0.857,
       "hit_rate_empirical": 0.667,
       "by_hop": {
         "1": {
@@ -2916,11 +2797,11 @@
           "hit_rate": 0.833
         },
         "3": {
-          "n": 4,
+          "n": 3,
           "hit_rate": 1.0
         }
       },
-      "corr_pred_realised": 0.609,
+      "corr_pred_realised": 0.635,
       "median_scale": 0.59,
       "nodes": [
         {
@@ -2952,7 +2833,7 @@
         {
           "node": "coinbase_stock",
           "n_hops": 3,
-          "predicted": -0.802,
+          "predicted": -0.898,
           "realised": -96.672,
           "unit": "%",
           "empirical": false,
@@ -2967,7 +2848,7 @@
         {
           "node": "bitcoin",
           "n_hops": 2,
-          "predicted": -10.024,
+          "predicted": -9.219,
           "realised": -63.616,
           "unit": "%",
           "empirical": false,
@@ -2981,7 +2862,7 @@
         {
           "node": "ethereum",
           "n_hops": 3,
-          "predicted": -7.907,
+          "predicted": -7.272,
           "realised": -42.859,
           "unit": "%",
           "empirical": false,
@@ -2996,7 +2877,7 @@
         {
           "node": "sec_realestate",
           "n_hops": 1,
-          "predicted": -20.52,
+          "predicted": -3.905,
           "realised": -29.39,
           "unit": "%",
           "empirical": false,
@@ -3009,7 +2890,7 @@
         {
           "node": "sec_tech",
           "n_hops": 1,
-          "predicted": -20.52,
+          "predicted": -5.325,
           "realised": -26.411,
           "unit": "%",
           "empirical": false,
@@ -3022,7 +2903,7 @@
         {
           "node": "spx",
           "n_hops": 2,
-          "predicted": -9.303,
+          "predicted": -2.414,
           "realised": -18.485,
           "unit": "%",
           "empirical": false,
@@ -3036,7 +2917,7 @@
         {
           "node": "housing",
           "n_hops": 2,
-          "predicted": -1.642,
+          "predicted": -0.536,
           "realised": -14.124,
           "unit": "%",
           "empirical": false,
@@ -3050,7 +2931,7 @@
         {
           "node": "consumer_sent",
           "n_hops": 3,
-          "predicted": -2.919,
+          "predicted": -0.757,
           "realised": -12.911,
           "unit": "%",
           "empirical": false,
@@ -3079,7 +2960,7 @@
         {
           "node": "sec_financials",
           "n_hops": 2,
-          "predicted": 5.635,
+          "predicted": 1.977,
           "realised": -10.013,
           "unit": "%",
           "empirical": false,
@@ -3093,7 +2974,7 @@
         {
           "node": "gdp",
           "n_hops": 2,
-          "predicted": 5.635,
+          "predicted": 0.319,
           "realised": 7.639,
           "unit": "%",
           "empirical": false,
@@ -3107,7 +2988,7 @@
         {
           "node": "sec_utilities",
           "n_hops": 1,
-          "predicted": -20.52,
+          "predicted": -3.525,
           "realised": -3.069,
           "unit": "%",
           "empirical": false,
@@ -3115,21 +2996,6 @@
           "path": [
             "yield_10y",
             "sec_utilities"
-          ]
-        },
-        {
-          "node": "nfp",
-          "n_hops": 3,
-          "predicted": 0.451,
-          "realised": 2.719,
-          "unit": "%",
-          "empirical": false,
-          "sign_hit": true,
-          "path": [
-            "yield_10y",
-            "yield_curve",
-            "gdp",
-            "nfp"
           ]
         }
       ]
@@ -3141,7 +3007,7 @@
       "betas_through": "2023-02-28",
       "source_move": -75.0,
       "unit": "bps",
-      "n_affected": 3,
+      "n_affected": 2,
       "affected": [
         {
           "node": "yield_curve",
@@ -3156,19 +3022,6 @@
           "scored": true
         },
         {
-          "node": "gdp",
-          "n_hops": 2,
-          "path": [
-            "yield_2y",
-            "yield_curve",
-            "gdp"
-          ],
-          "predicted": 0.909,
-          "unit": "%",
-          "empirical": false,
-          "scored": true
-        },
-        {
           "node": "sec_financials",
           "n_hops": 2,
           "path": [
@@ -3176,7 +3029,7 @@
             "yield_curve",
             "sec_financials"
           ],
-          "predicted": 0.909,
+          "predicted": 0.319,
           "unit": "%",
           "empirical": false,
           "scored": true
@@ -3215,7 +3068,7 @@
         {
           "node": "sec_financials",
           "n_hops": 2,
-          "predicted": 0.909,
+          "predicted": 0.319,
           "realised": -9.548,
           "unit": "%",
           "empirical": false,
@@ -3224,20 +3077,6 @@
             "yield_2y",
             "yield_curve",
             "sec_financials"
-          ]
-        },
-        {
-          "node": "gdp",
-          "n_hops": 2,
-          "predicted": 0.909,
-          "realised": 0.0,
-          "unit": "%",
-          "empirical": false,
-          "sign_hit": null,
-          "path": [
-            "yield_2y",
-            "yield_curve",
-            "gdp"
           ]
         }
       ]
@@ -3248,27 +3087,27 @@
     "by_depth": [
       {
         "hops": 1,
-        "paths": 48,
-        "obs": 9441,
-        "skill": 0.1385,
-        "median_path_skill": 0.1209,
-        "share_beating_zero": 0.833
+        "paths": 53,
+        "obs": 10488,
+        "skill": 0.1553,
+        "median_path_skill": 0.151,
+        "share_beating_zero": 0.868
       },
       {
         "hops": 2,
-        "paths": 50,
-        "obs": 8874,
-        "skill": 0.0702,
-        "median_path_skill": 0.0087,
-        "share_beating_zero": 0.54
+        "paths": 72,
+        "obs": 12054,
+        "skill": 0.0399,
+        "median_path_skill": 0.0048,
+        "share_beating_zero": 0.556
       },
       {
         "hops": 3,
-        "paths": 39,
-        "obs": 6310,
-        "skill": 0.0247,
-        "median_path_skill": -0.0015,
-        "share_beating_zero": 0.385
+        "paths": 79,
+        "obs": 11041,
+        "skill": 0.0089,
+        "median_path_skill": -0.0018,
+        "share_beating_zero": 0.329
       }
     ]
   }
