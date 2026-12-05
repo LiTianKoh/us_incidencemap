@@ -19,7 +19,7 @@ code** — read them from `GET /summary` or the JSON files.
 ## Structure
 backend/
   data/    nodes.json, edges.json, events.json, ticker_map.json (ticker -> node),
-           db.py, ingest.py, market_data.duckdb
+           db.py, ingest.py, gpr.py, gpr/ (downloaded file), market_data.duckdb
   graph/   loader, queries, enrichment (edge stats), regimes, regime_tagger,
            simulator, portfolio (holdings shock P&L), coverage (report),
            backtest (walk-forward validation)
@@ -71,6 +71,13 @@ start.sh / start.ps1       one-terminal launchers (Mac/Linux, Windows)
   "2y proxy" tag) and Validation ("via yield_2y"). Not used when the target is the proxy itself.
   Adding the `driver` column rebuilds edge_stats: re-run `python -m graph.enrichment`, then
   the backtest, and restart the backend.
+- GPR index (data/gpr.py): the Caldara-Iacoviello Geopolitical Risk index is a manual download
+  (not on FRED) from matteoiacoviello.com/gpr.htm; put the monthly .xls in backend/data/gpr/ and run
+  `python -m data.gpr` then `python -m graph.enrichment`. Stored as macro series "GPR" (monthly,
+  since 2000, pct-change like any non-rate node) and mapped to the mideast_geopolitical_risk node
+  via ingest.LOCAL_MAP (MACRO_MAP = FRED_MAP + LOCAL_MAP is what enrichment/coverage/simulator
+  read). It is the GLOBAL index standing in for a Middle-East node: an assumption. Bad or short
+  files are rejected with a message; nothing is written. Monthly only, so no daily betas.
 - Simulator: BFS from the shocked node; at each hop change *= beta * 0.8
   (dampening is a heuristic; tested and NOT tunable — multi-hop chains show no
   out-of-sample skill for any damping value. Results carry reliability: direct /

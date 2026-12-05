@@ -1,20 +1,20 @@
 {
-  "at": "2026-11-29T11:28:11+00:00",
+  "at": "2026-12-05T04:24:07+00:00",
   "sources": {
     "VIX": {
       "ok": true,
-      "rows": 6,
-      "latest": "2026-11-27"
+      "rows": 8,
+      "latest": "2026-12-04"
     },
     "DFF": {
       "ok": true,
-      "rows": 15,
-      "latest": "2026-11-26"
+      "rows": 17,
+      "latest": "2026-12-03"
     },
     "FEDFUNDS": {
       "ok": true,
       "rows": 4,
-      "latest": "2026-10-01"
+      "latest": "2026-11-01"
     }
   },
   "ok": true

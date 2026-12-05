@@ -69,6 +69,13 @@ FRED_MAP = {
     "labour_force_participation": "CIVPART",
 }
 
+# node_id -> macro series loaded from a local file, not FRED (see data/gpr.py)
+LOCAL_MAP = {
+    "mideast_geopolitical_risk": "GPR",   # global GPR index used as the stand-in (assumption)
+}
+# Everything that lives in the macro table, keyed by node
+MACRO_MAP = {**FRED_MAP, **LOCAL_MAP}
+
 START_DATE = "2000-01-01"
 END_DATE   = datetime.today().strftime("%Y-%m-%d")
 

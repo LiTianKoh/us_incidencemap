@@ -30,7 +30,7 @@ def main(regime: str = "all") -> None:
     conn.close()
 
     # price node ids are node ids; macro rows are keyed by FRED series id
-    from data.ingest import FRED_MAP
+    from data.ingest import MACRO_MAP as FRED_MAP
     have_nodes = {n for n in have_data} | {n for n, s in FRED_MAP.items() if s in have_data}
 
     usable = _load_betas(regime, directions)

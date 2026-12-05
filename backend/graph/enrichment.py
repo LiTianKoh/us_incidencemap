@@ -44,8 +44,8 @@ def _load_series(node_id: str) -> pd.Series | None:
 
     if result.empty:
         # Try macro table using FRED_MAP reverse lookup
-        from data.ingest import FRED_MAP
-        series_id = FRED_MAP.get(node_id)
+        from data.ingest import MACRO_MAP
+        series_id = MACRO_MAP.get(node_id)
         if series_id:
             result = conn.execute(
                 "SELECT date, value as close FROM macro WHERE series_id = ? ORDER BY date",

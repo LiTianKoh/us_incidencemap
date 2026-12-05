@@ -54,14 +54,36 @@ function EdgeTable({ edges, onHighlight }) {
   const [filter, setFilter] = useState("all")
   const [sort,   setSort]   = useState("oos_r2")
   const [open,   setOpen]   = useState(null)
+  const [query,  setQuery]  = useState("")
+  const [badSign, setBadSign] = useState(false)
 
   const rows = useMemo(() => {
-    const f = filter === "all" ? edges : edges.filter(e => e.verdict === filter)
+    let f = filter === "all" ? edges : edges.filter(e => e.verdict === filter)
+    if (badSign) f = f.filter(e => !e.sign_ok)
+    // Search: every word must appear in "source target driver" (underscores read as spaces)
+    const terms = query.toLowerCase().split(/\s+/).filter(Boolean)
+    if (terms.length) {
+      f = f.filter(e => {
+        const hay = `${e.source} ${e.target} ${e.driver ?? ""}`.toLowerCase()
+        const hayWords = hay.replace(/_/g, " ")
+        return terms.every(t => hay.includes(t) || hayWords.includes(t.replace(/_/g, " ")))
+      })
+    }
     return [...f].sort((a, b) => (b[sort] ?? -Infinity) - (a[sort] ?? -Infinity))
-  }, [edges, filter, sort])
+  }, [edges, filter, sort, query, badSign])
 
   return (
     <div className="space-y-2">
+      <div className="relative">
+        <input value={query} onChange={(e) => setQuery(e.target.value)}
+               placeholder="Search edges, e.g. fed_rate or mideast dxy"
+               className="w-full bg-slate-700 text-slate-200 text-xs rounded px-2 py-1.5 pr-7
+                          border border-slate-600 focus:border-blue-500 outline-none placeholder-slate-500" />
+        {query && (
+          <button onClick={() => setQuery("")} title="Clear search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs">✕</button>
+        )}
+      </div>
       <div className="flex flex-wrap items-center gap-1">
         {["all", "validated", "weak", "fails"].map(f => (
           <button key={f} onClick={() => setFilter(f)}
@@ -71,6 +93,13 @@ function EdgeTable({ edges, onHighlight }) {
             {f}
           </button>
         ))}
+        <button onClick={() => setBadSign(b => !b)}
+                title="Edges whose measured sign is opposite to the direction you stated"
+                className={`px-2 py-0.5 rounded text-xs border ${
+                  badSign ? "border-red-500 text-white bg-red-900/60"
+                          : "border-slate-600 text-slate-400 hover:text-slate-200"}`}>
+          sign ✗ ({edges.filter(e => !e.sign_ok).length})
+        </button>
         <select value={sort} onChange={(e) => setSort(e.target.value)}
                 className="ml-auto bg-slate-700 text-slate-300 text-xs rounded px-2 py-0.5">
           <option value="oos_r2">sort: OOS R²</option>
@@ -119,7 +148,12 @@ function EdgeTable({ edges, onHighlight }) {
             </div>
           )
         })}
-        {rows.length === 0 && <p className="text-slate-500 text-xs">No edges in this group.</p>}
+        {rows.length === 0 && (
+          <p className="text-slate-500 text-xs">
+            {query ? `No edges match “${query}”${filter !== "all" ? ` in “${filter}”` : ""}${badSign ? " with a wrong sign" : ""}. Edges with too little data are not tested.` : (badSign ? "No tested edge contradicts its stated direction here." : "No edges in this group.")}
+          </p>
+        )}
+        {query && rows.length > 0 && <p className="text-slate-600 text-xs">{rows.length} match{rows.length === 1 ? "" : "es"}</p>}
       </div>
     </div>
   )

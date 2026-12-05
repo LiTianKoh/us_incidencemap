@@ -103,7 +103,7 @@ def _load_node_sigmas() -> dict:
     ).fetchdf()
     conn.close()
 
-    from data.ingest import FRED_MAP          # node_id -> FRED series
+    from data.ingest import MACRO_MAP as FRED_MAP   # node_id -> macro series (FRED + local files)
     FRED_REVERSE = {series: node for node, series in FRED_MAP.items()}
 
     sigmas = {}

@@ -1273,9 +1273,10 @@
     "direction": -1,
     "label": "Intel foundry success erodes TSMC's monopoly premium",
     "lag_days": 0,
-    "confidence": 2,
+    "confidence": 1,
     "notes": "Each credible Intel foundry milestone (18A yield, Apple engagement, Nvidia investment) reduces TSMC's pricing power and monopoly premium for advanced nodes; confidence 2 as TSMC remains dominant and Apple/Nvidia still use TSMC for leading-edge flagship chips.",
-    "magnitude": null
+    "magnitude": null,
+    "regimes": []
   },
   {
     "source": "apple_stock",
@@ -2590,12 +2591,13 @@
   {
     "source": "brlusd",
     "target": "dxy",
-    "direction": 1,
+    "direction": -1,
     "label": "BRL weakness supports DXY via EM component",
     "lag_days": 1,
     "confidence": 2,
     "notes": "While BRL is not a direct DXY component, BRL is a significant EM currency proxy; USD strength against BRL contributes to broad USD appreciation versus EM currencies, supporting DXY through risk-off and dollar demand channels.",
-    "magnitude": null
+    "magnitude": null,
+    "regimes": []
   },
   {
     "source": "brazil_election_2026",
