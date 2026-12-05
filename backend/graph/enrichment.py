@@ -18,6 +18,28 @@ RATE_NODES = {
 # fed_rate to yield_2y (see proxy_passthrough). This is a modelling assumption and is flagged
 # wherever it is used: edge_stats.driver, the simulator's "proxy_hops", the Validation tab.
 PROXY_DRIVERS = {"fed_rate": "yield_2y"}
+
+# Series aliases. Many nodes are concepts with no price series of their own (a dot plot, a
+# hike cycle, "the HBM market"). Where a measurable series moves the way the concept is
+# defined to move (concept up = series up), the node is MEASURED AS that series (several
+# series are averaged, each rebased to 100). It is an assumption, so every edge that touches
+# an aliased node is flagged (edge_stats.driver, "proxy" tag in the Simulator, "via ..." in
+# Validation) and the backtest decides whether the edge survives. An edge is skipped when the
+# other end is one of the alias's own components (it would regress a series on itself).
+# Deliberately NOT aliased: nodes whose sign convention could differ from the proxy's, and
+# nodes whose proxy would mechanically overlap the target (e.g. ai_capex_cycle vs sec_tech).
+SERIES_ALIASES = {
+    "fed_dot_plot":          ["yield_2y"],     # rate projection up  = front-end yields up
+    "fomc_2026_hike_cycle":  ["yield_2y"],     # hiking up           = front-end yields up
+    "fomc_2027_cut_removal": ["yield_2y"],     # fewer cuts priced   = front-end yields up
+    "yen_carry_trade":       ["usdjpy"],       # carry on            = yen weaker = USDJPY up
+    "hbm_memory_market":     ["micron_stock", "sk_hynix_stock", "samsung_stock"],
+}
+# An alias of a rate series is itself modelled in percentage-point changes
+RATE_NODES |= {n for n, c in SERIES_ALIASES.items() if len(c) == 1 and c[0] in RATE_NODES}
+# Nodes that have a series of their own, but one that only stands in for the concept
+STAND_IN_SERIES = {"lng_market": "TTF=F (Dutch gas, not global LNG spot)"}
+RATE_NODES |= {"ecb"}                          # ECB deposit rate (FRED ECBDFR)
 PASSTHROUGH_MIN_N  = 60      # monthly observations needed to trust a measured pass-through
 PASSTHROUGH_MIN_R2 = 0.10
 
@@ -29,11 +51,31 @@ def _changes(series: pd.Series, node_id: str, rule: str) -> pd.Series:
     return out.dropna()
 
 
+def alias_components(node_id: str) -> list | None:
+    """Component nodes this node is measured as, or None if it has a series of its own."""
+    return SERIES_ALIASES.get(node_id)
+
+
 def _load_series(node_id: str) -> pd.Series | None:
     """
     Load a time series for a node from DuckDB.
-    Tries prices table first, then macro table.
+    Tries prices table first, then macro table, then SERIES_ALIASES.
     """
+    s = _load_own_series(node_id)
+    if s is not None or node_id not in SERIES_ALIASES:
+        return s
+    parts = [_load_own_series(c) for c in SERIES_ALIASES[node_id]]
+    if any(p is None for p in parts):
+        return None                      # a component is missing: do not fake the alias
+    if len(parts) == 1:
+        return parts[0]
+    df = pd.concat([p.resample("ME").last().ffill() for p in parts], axis=1, join="inner").dropna()
+    if df.empty:
+        return None
+    return (df / df.iloc[0] * 100).mean(axis=1)      # equal-weight index, each part rebased to 100
+
+
+def _load_own_series(node_id: str) -> pd.Series | None:
     conn = get_conn()
 
     # Try prices first
@@ -76,6 +118,34 @@ def effective_driver(source_id: str, target_id: str) -> str:
     if d not in _driver_ok:
         _driver_ok[d] = _load_series(d) is not None
     return d if _driver_ok[d] else source_id
+
+
+def overlaps(source_id: str, target_id: str) -> bool:
+    """True if one end is (or is built from) the other, so the edge would regress a series on itself."""
+    a = set(alias_components(source_id) or []) | {source_id}
+    b = set(alias_components(target_id) or []) | {target_id}
+    return bool(a & b)
+
+
+def proxy_note(source_id: str, target_id: str) -> str | None:
+    """
+    Text flagging that an edge is measured on a stand-in, or None. Source-side proxies read as
+    the series name ("yield_2y"); target-side ones are prefixed "target:". Several parts are
+    joined with "; ".
+    """
+    parts = []
+    d = effective_driver(source_id, target_id)
+    if d != source_id:
+        parts.append(d)
+    elif alias_components(source_id):
+        parts.append("+".join(alias_components(source_id)))
+    elif source_id in STAND_IN_SERIES:
+        parts.append(STAND_IN_SERIES[source_id])
+    if alias_components(target_id):
+        parts.append("target:" + "+".join(alias_components(target_id)))
+    elif target_id in STAND_IN_SERIES:
+        parts.append("target:" + STAND_IN_SERIES[target_id])
+    return "; ".join(parts) or None
 
 
 def proxy_passthrough(source_id: str, cutoff=None) -> tuple:
@@ -135,6 +205,8 @@ def compute_edge_magnitude(
     If regime_filter is provided (a DatetimeIndex of month-end dates),
     only months overlapping those dates are included in the regression.
     """
+    if overlaps(source_id, target_id):
+        return []
     driver = effective_driver(source_id, target_id)
     src = _load_series(driver)
     tgt = _load_series(target_id)
@@ -146,7 +218,7 @@ def compute_edge_magnitude(
     # so the stored beta answers "effect per unit move in the SOURCE" (what the simulator needs).
     proxied = driver != source_id
     pt = proxy_passthrough(source_id)[0] if proxied else 1.0
-    extra = {"driver": driver if proxied else None}
+    extra = {"driver": proxy_note(source_id, target_id)}
 
     results = []
     MIN_OBS = 30

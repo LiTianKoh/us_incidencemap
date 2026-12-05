@@ -67,10 +67,22 @@ start.sh / start.ps1       one-terminal launchers (Mac/Linux, Windows)
 - Proxy drivers (enrichment.PROXY_DRIVERS = {fed_rate: yield_2y}): edges starting at fed_rate
   are regressed on yield_2y changes and the beta is multiplied by the measured pass-through
   (monthly beta of d yield_2y on d fed_rate; falls back to 1.0 if n < 60 or R2 < 0.10). The
-  proxy is an assumption, flagged in edge_stats.`driver`, the simulator (`proxy_hops`, violet
-  "2y proxy" tag) and Validation ("via yield_2y"). Not used when the target is the proxy itself.
+  proxy is an assumption, flagged in edge_stats.`driver`, the simulator (`proxy_hops`, violet "proxy" tag) and Validation ("via yield_2y"). Not used when the target is the proxy itself.
   Adding the `driver` column rebuilds edge_stats: re-run `python -m graph.enrichment`, then
   the backtest, and restart the backend.
+- Series aliases (enrichment.SERIES_ALIASES, STAND_IN_SERIES): nodes with no series of their own are
+  MEASURED AS a series where their sign convention matches (concept up = series up): fed_dot_plot,
+  fomc_2026_hike_cycle, fomc_2027_cut_removal = yield_2y; yen_carry_trade = usdjpy; hbm_memory_market =
+  equal-weight index of micron/sk_hynix/samsung (each rebased to 100). Aliases of rate series are
+  rate nodes (pp / bps). _load_series builds them, so enrichment, backtest, simulator sigmas and
+  coverage all see them. Every edge touching one is flagged in edge_stats.driver ("yield_2y",
+  "target:yield_2y"; "; "-joined), shown as "via ..." / "target ≈ ..." in Validation and a "proxy"
+  tag in the Simulator. An edge between a node and its own component is skipped in enrichment (it
+  would regress a series on itself) and carries the move one-for-one in the simulator. Not aliased
+  on purpose: ai_capex_cycle (its stocks sit inside sec_tech, so edges would "validate" mechanically)
+  and nodes whose sign convention may differ from the proxy. lng_market is mapped to TTF=F (Dutch
+  gas; flagged via STAND_IN_SERIES). New real series in ingest.py: ecb (ECBDFR), us_cpi_energy_component
+  (CPIENGSL), japan_cpi (JPNCPIALLMINMEI, may fail to load); run `python -m data.ingest` for them.
 - GPR index (data/gpr.py): the Caldara-Iacoviello Geopolitical Risk index is a manual download
   (not on FRED) from matteoiacoviello.com/gpr.htm; put the monthly .xls in backend/data/gpr/ and run
   `python -m data.gpr` then `python -m graph.enrichment`. Stored as macro series "GPR" (monthly,

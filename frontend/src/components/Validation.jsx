@@ -16,7 +16,7 @@ const GLOSSARY = [
   ["Out-of-sample R²", "Share of a node’s monthly movement the arrow explains on data it had not seen. Small values are normal for noisy monthly data."],
   ["Validated / weak / fails", "Per-arrow verdict: validated = predicts well out of sample; weak = small effect; fails = no better than chance."],
   ["Sign contradicts direction", "Arrows whose measured sign is opposite to the one you drew — worth checking by hand."],
-  ["via yield_2y", "Arrows that start at the Fed funds rate are measured on 2-year Treasury yield changes (scaled by the measured pass-through from the policy rate), because the policy rate is a step series that is flat most months and cannot be regressed on. It is an approximation: the verdict tests the 2y → target link."],
+  ["via … (stand-in)", "The node has no price series of its own, so the edge is measured on a stand-in. “via yield_2y” on a Fed funds arrow: the policy rate is a step series, so the 2-year yield (scaled by the measured pass-through) is used. “via yield_2y” on a dot-plot or hike-cycle arrow: the concept is measured as the 2-year yield. “target ≈ …” means the arrow’s target end is the stand-in. A “+” joins several series averaged together (e.g. the memory stocks for HBM). It is an approximation: the verdict tests the stand-in, not the concept itself."],
   ["Regime layer", "Compares betas fitted only on months in the same regime vs. all history. If regime betas win on fewer than half the edges, splitting by regime is adding noise, not value."],
 ]
 
@@ -124,8 +124,8 @@ function EdgeTable({ edges, onHighlight }) {
                 <span className="text-xs text-slate-200 flex-1 truncate">
                   {e.source} → {e.target}
                   {e.driver && (
-                    <span className="text-violet-400" title={`Measured on ${e.driver} changes instead of ${e.source} (a step series). Approximation.`}>
-                      {" "}· via {e.driver}
+                    <span className="text-violet-400" title={`Measured on a stand-in series (${e.driver}), not the node itself. Approximation.`}>
+                      {" "}· {e.driver.split("; ").map(d => d.startsWith("target:") ? `target ≈ ${d.slice(7)}` : `via ${d}`).join(" · ")}
                     </span>
                   )}
                 </span>

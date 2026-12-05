@@ -365,9 +365,9 @@ export default function Simulator({ nodes, edges, onSimResult, currentRegime }) 
                       {r.proxy_hops > 0 && (
                         <span
                           className="text-violet-400 text-xs"
-                          title="At least one link on this path is measured on a proxy: edges starting at the Fed funds rate use the 2-year Treasury yield (scaled by the measured pass-through), because the policy rate itself is a step series that regressions can't use. Treat as an approximation."
+                          title="At least one link on this path is measured on a stand-in series, not the node itself (for example Fed funds edges use the 2-year yield, the dot plot is measured as the 2-year yield, HBM as the memory-stock average). Treat as an approximation; see the Validation tab for which stand-in."
                         >
-                          2y proxy
+                          proxy
                         </span>
                       )}
                       {r.reliability === "chained" && (

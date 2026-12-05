@@ -48,6 +48,7 @@ YFINANCE_MAP = {
     "brlusd":         "BRLUSD=X",
     "defense_sector": "ITA",
     "yield_30y":      "^TYX",
+    "lng_market":     "TTF=F",      # Dutch TTF gas futures: a stand-in for global LNG spot (assumption)
 }
 
 # node_id → FRED series ID
@@ -67,6 +68,10 @@ FRED_MAP = {
     "us_retail_spending":         "RSAFS",          # retail sales
     "us_retail_gasoline":         "GASREGW",        # regular gasoline, weekly
     "labour_force_participation": "CIVPART",
+    # ── Real series for nodes that had none (added Dec 2026; run ingest to load) ──
+    "ecb":                     "ECBDFR",            # ECB deposit facility rate (step series, like fed_rate)
+    "us_cpi_energy_component": "CPIENGSL",          # CPI: energy, SA
+    "japan_cpi":               "JPNCPIALLMINMEI",   # Japan CPI (OECD); history may end early, ERR here is harmless
 }
 
 # node_id -> macro series loaded from a local file, not FRED (see data/gpr.py)

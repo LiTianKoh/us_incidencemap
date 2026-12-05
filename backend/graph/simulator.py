@@ -33,7 +33,7 @@ from pathlib import Path
 import json
 
 from data.db import get_conn
-from graph.enrichment import RATE_NODES
+from graph.enrichment import RATE_NODES, overlaps
 
 DAMPEN_PER_HOP = 0.8
 FALLBACK_BETA  = 0.10
@@ -130,6 +130,14 @@ def _load_node_sigmas() -> dict:
         node_id = FRED_REVERSE.get(series_id)
         if node_id:
             _add(node_id, group)
+
+    # Nodes measured as another series (enrichment.SERIES_ALIASES) get that series' statistics
+    from graph.enrichment import SERIES_ALIASES, _load_series
+    for node_id in SERIES_ALIASES:
+        if node_id not in sigmas:
+            ser = _load_series(node_id)
+            if ser is not None:
+                _add(node_id, pd.DataFrame({"date": ser.index, "close": ser.values}))
 
     return sigmas
 
@@ -281,6 +289,11 @@ def simulate_shock(
                 sd_t = (sigmas.get(nxt)  or {}).get("sigma_native")
                 scale = (sd_t / sd_s) if sd_s and sd_t else 1.0
                 beta     = FALLBACK_BETA * scale * edge.get("direction", 1)
+                # A node measured AS a series (enrichment.SERIES_ALIASES) moves one-for-one with
+                # that series, or with another node built from the same one. That link is by
+                # construction, not a guess about the economy, so it carries the move through.
+                if overlaps(curr, nxt):
+                    beta = 1.0 * edge.get("direction", 1)
                 edge_lag = edge.get("lag_days", 5)
                 fb       = 1
                 px       = 0
