@@ -1,4 +1,5 @@
 import os
+import sys
 import json
 from pathlib import Path
 from datetime import datetime, timedelta
@@ -30,7 +31,6 @@ YFINANCE_MAP = {
     "sec_tech":       "XLK",
     "sec_utilities":  "XLU",
     "sec_realestate": "XLRE",
-    "hy_spreads":     "HYG",
     # ── Coverage expansion: nodes that exist in the graph but had no data ──
     "bitcoin":        "BTC-USD",
     "ethereum":       "ETH-USD",
@@ -71,6 +71,10 @@ FRED_MAP = {
     # ── Real series for nodes that had none (added Dec 2026; run ingest to load) ──
     "ecb":                     "ECBDFR",            # ECB deposit facility rate (step series, like fed_rate)
     "us_cpi_energy_component": "CPIENGSL",          # CPI: energy, SA
+    # Credit spread in percentage points. This node used to hold the HYG ETF PRICE, which moves
+    # opposite to spreads and made every edge from it contradict its stated direction.
+    # Moody's Baa yield minus the 10y Treasury: a stand-in for HY spreads (full history, free).
+    "hy_spreads":              "BAA10Y",
     "japan_cpi":               "JPNCPIALLMINMEI",   # Japan CPI (OECD); history may end early, ERR here is harmless
 }
 
@@ -85,12 +89,14 @@ START_DATE = "2000-01-01"
 END_DATE   = datetime.today().strftime("%Y-%m-%d")
 
 
-def ingest_prices() -> None:
+def ingest_prices(only=None) -> None:
     """Pull price data from Yahoo Finance and store in DuckDB."""
     conn = get_conn()
     print(f"\nPulling {len(YFINANCE_MAP)} price series from Yahoo Finance...")
 
     for node_id, ticker in YFINANCE_MAP.items():
+        if only and node_id not in only:
+            continue
         try:
             df = yf.download(ticker, start=START_DATE, end=END_DATE,
                            auto_adjust=True, progress=False)
@@ -120,7 +126,7 @@ def ingest_prices() -> None:
     conn.close()
 
 
-def ingest_macro() -> None:
+def ingest_macro(only=None) -> None:
     """Pull macro series from FRED and store in DuckDB."""
     if not FRED_KEY:
         print("ERROR: FRED_API_KEY not set in .env")
@@ -131,6 +137,8 @@ def ingest_macro() -> None:
     print(f"\nPulling {len(FRED_MAP)} macro series from FRED...")
 
     for node_id, series_id in FRED_MAP.items():
+        if only and node_id not in only:
+            continue
         try:
             series = fred.get_series(
                 series_id,
@@ -158,7 +166,9 @@ def ingest_macro() -> None:
 
 
 if __name__ == "__main__":
+    # `python -m data.ingest` reloads everything; `python -m data.ingest hy_spreads ...` only those nodes
+    only = set(sys.argv[1:]) or None
     init_db()
-    ingest_prices()
-    ingest_macro()
+    ingest_prices(only)
+    ingest_macro(only)
     print("\nIngestion complete.")

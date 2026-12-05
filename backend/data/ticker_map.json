@@ -11,7 +11,7 @@
   "GLD":  {"node": "xauusd",         "note": "Gold"},
   "IAU":  {"node": "xauusd",         "note": "Gold"},
   "USO":  {"node": "wti",            "note": "WTI crude (ETF; roll costs ignored)"},
-  "HYG":  {"node": "hy_spreads",     "note": "High-yield bond ETF (node is the HYG price)"},
+  "HYG":  {"node": "hy_spreads",     "duration": 3.5,  "note": "High-yield bond ETF: P&L = -duration x credit-spread change (node is a Baa spread stand-in, which moves less than HY spreads, so this understates); duration approx., edit if you know better"},
   "TLT":  {"node": "yield_30y",      "duration": 17.0, "note": "20Y+ Treasuries, approx. duration"},
   "IEF":  {"node": "yield_10y",      "duration": 7.5,  "note": "7-10Y Treasuries, approx. duration"},
   "SHY":  {"node": "yield_2y",       "duration": 1.9,  "note": "1-3Y Treasuries, approx. duration"},

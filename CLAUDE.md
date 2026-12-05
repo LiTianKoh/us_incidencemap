@@ -166,7 +166,7 @@ start.sh / start.ps1       one-terminal launchers (Mac/Linux, Windows)
 - One terminal: ./start.sh (or .\start.ps1 on Windows)
 - Backend only: cd backend && source venv/bin/activate && uvicorn api.main:app --reload
 - Frontend only: cd frontend && npm run dev
-- Re-ingest data: cd backend && python -m data.ingest
+- Re-ingest data: cd backend && python -m data.ingest   (node ids after it reload only those nodes)   (add node ids, e.g. `python -m data.ingest hy_spreads`, to reload only those)
 - Re-enrich edges: cd backend && python -m graph.enrichment
 - Coverage report: cd backend && python -m graph.coverage
 - Walk-forward backtest: cd backend && python -m graph.backtest  (writes
@@ -178,9 +178,14 @@ start.sh / start.ps1       one-terminal launchers (Mac/Linux, Windows)
 - yield_2y now comes from FRED DGS2 (ingest.py); re-run ingest, then enrichment.
 - Most edges still lack empirical betas (an edge needs price/macro data on BOTH
   ends) and use the flagged fallback; coverage is the main limit on reach.
-- hy_spreads is the HYG ETF *price*, which moves opposite to spreads; edges written
-  as "spreads up -> X" get a contradicting sign and are rejected by the gate. Needs
-  a true spread series (FRED ICE BofA series may have only a few years of history).
+- hy_spreads is now FRED BAA10Y (Moody's Baa yield minus the 10y Treasury, in pp, full history),
+  a stand-in for high-yield spreads: it is investment-grade-ish and moves less than HY OAS. It
+  replaced the HYG ETF price, which moves opposite to spreads and made every edge from the node
+  contradict its stated direction. To switch an existing DB over run `python -m data.ingest hy_spreads`
+  (this also deletes the old HYG rows, which would otherwise take precedence), then enrichment and
+  the backtest. A HYG holding now maps to it as a bond (duration 3.5 in ticker_map.json, approximate;
+  P&L is understated because a Baa move is smaller than an HY move). FRED's exact ICE BofA HY series
+  has only ~3 years of free history, too short to backtest.
 - fed_rate is a sparse step series (flat most months). Its edges are therefore measured
   on yield_2y changes (see Proxy drivers); some still fail the gate even then. Policy
   *surprises* would model it better.

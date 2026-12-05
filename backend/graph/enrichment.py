@@ -8,6 +8,7 @@ from data.db import get_conn
 RATE_NODES = {
     "fed_rate", "yield_10y", "yield_2y", "yield_30y",
     "real_yield_10y", "yield_curve",
+    "hy_spreads",               # credit spread in pp (FRED BAA10Y), not a price
 }
 
 
@@ -38,7 +39,10 @@ SERIES_ALIASES = {
 # An alias of a rate series is itself modelled in percentage-point changes
 RATE_NODES |= {n for n, c in SERIES_ALIASES.items() if len(c) == 1 and c[0] in RATE_NODES}
 # Nodes that have a series of their own, but one that only stands in for the concept
-STAND_IN_SERIES = {"lng_market": "TTF=F (Dutch gas, not global LNG spot)"}
+STAND_IN_SERIES = {
+    "lng_market": "TTF=F",       # Dutch gas futures, not global LNG spot
+    "hy_spreads": "BAA10Y",      # Moody's Baa minus 10y Treasury, not the HY index itself
+}
 RATE_NODES |= {"ecb"}                          # ECB deposit rate (FRED ECBDFR)
 PASSTHROUGH_MIN_N  = 60      # monthly observations needed to trust a measured pass-through
 PASSTHROUGH_MIN_R2 = 0.10

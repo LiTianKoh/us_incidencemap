@@ -6,8 +6,8 @@ first). Read-only: it never edits edges.json.
     python -m graph.sign_review
 
 Suggestions are heuristics to speed up a manual review, not verdicts:
-  data issue   : an end is an inverted proxy (hy_spreads is the HYG ETF price, which falls when
-                 spreads widen) or a proxy driver is used, so the sign may be an artefact.
+  data issue   : an end is measured on a stand-in series (see edge_stats.driver), so the sign
+                 may be an artefact of the stand-in.
   likely flip  : the measured sign never changed over the test (0 flips) and the link is
                  predicted well out of sample (corr >= 0.20). The stated direction is probably wrong,
                  or the edge is really a different mechanism. Read the label before flipping.
@@ -21,16 +21,13 @@ import json
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-INVERTED_PROXIES = {"hy_spreads"}          # price of an ETF, moves opposite to spreads
 STRONG_CORR = 0.20
 WEAK_CORR = 0.10
 
 
 def classify(r: dict) -> tuple[str, str]:
-    if r["source"] in INVERTED_PROXIES or r["target"] in INVERTED_PROXIES:
-        return "data issue", "hy_spreads is the HYG price, so its sign is inverted vs. spreads"
     if r.get("driver"):
-        return "data issue", f"measured on {r['driver']}, an approximation of {r['source']}"
+        return "data issue", f"an end is measured on a stand-in ({r['driver']}), so the sign may be an artefact"
     # corr = correlation of the model's out-of-sample predictions with what happened:
     # positive means the MEASURED relationship held on unseen months.
     corr = r.get("corr") or 0
