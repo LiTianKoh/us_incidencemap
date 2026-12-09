@@ -44,7 +44,7 @@ from graph.enrichment import (_load_series, _changes, RATE_NODES,
                               effective_driver, proxy_passthrough, proxy_note, overlaps)
 from graph.regimes import get_regime_dates
 from graph.simulator import (
-    simulate_shock, MIN_BETA_R2, MIN_BETA_N,
+    simulate_shock, MIN_BETA_R2, MIN_BETA_N, beta_gate,
 )
 
 DATA_DIR    = Path(__file__).parent.parent / "data"
@@ -231,7 +231,7 @@ def _pit_betas(cutoff: pd.Timestamp, edges: list) -> dict:
         if b is None:
             continue
         c = np.corrcoef(tr["x"].values, tr["y"].values)[0, 1]
-        if np.isnan(c) or c * c < MIN_BETA_R2:
+        if np.isnan(c) or not beta_gate(c * c, len(tr)):
             continue
         if b * e.get("direction", 1) <= 0:
             continue
@@ -377,7 +377,7 @@ def hop_depth_skill(max_depth: int = 3) -> dict:
                     ok = False; break
                 bi = _beta(tr["x"].values, tr["y"].values)
                 c = np.corrcoef(tr["x"].values, tr["y"].values)[0, 1] if bi is not None else np.nan
-                if bi is None or np.isnan(c) or c * c < MIN_BETA_R2 or bi * e.get("direction", 1) <= 0:
+                if bi is None or np.isnan(c) or not beta_gate(c * c, len(tr)) or bi * e.get("direction", 1) <= 0:
                     ok = False; break
                 b *= bi
             if not ok:

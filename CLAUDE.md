@@ -96,7 +96,9 @@ start.sh / start.ps1       one-terminal launchers (Mac/Linux, Windows)
   chained (UI "chain" tag, indicative only) / guess ("est.")). Shocks are entered in natural units
   (bps for rate nodes, % for the rest) and propagated in the same native units the
   betas were estimated in. Only monthly betas are used, and a beta must pass a
-  quality gate (R2 >= 0.02, n >= 20, sign agrees with the edge direction), else the
+  quality gate (simulator.beta_gate: R2 >= 0.02, n >= 20 and slope |t| >= 2, plus sign agreeing
+  with the edge direction; the t test makes the bar rise as n falls, so small regime samples need a
+  much higher R2. The live simulator, the point-in-time backtest and coverage all use beta_gate), else the
   flagged fallback (direction x 0.10 x sigma_target/sigma_source) is used. Each result reports its own unit
   (% or bps), `fallback_hops` and `empirical`; the UI shows "est." for fallbacks.
 - Multi-shock scenarios (simulator.simulate_scenario, POST /simulate/scenario; portfolio

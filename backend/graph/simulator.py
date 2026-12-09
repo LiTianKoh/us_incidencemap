@@ -47,6 +47,21 @@ BPS_NODES = RATE_NODES
 # with the edge direction; otherwise the flagged fallback guess is used.
 MIN_BETA_R2 = 0.02
 MIN_BETA_N  = 20
+MIN_BETA_T  = 2.0     # |t| of the slope, about the 5% two-sided level
+
+
+def beta_gate(r2: float, n: int) -> bool:
+    """
+    Sample-size-aware quality gate for a fitted beta (sign is checked separately).
+    R2 and n alone let through a beta that is indistinguishable from noise when n is small: at
+    n = 20, R2 = 0.02 has t ~ 0.6. The t-statistic of the slope, t = sqrt(R2 (n-2) / (1-R2)),
+    must also reach MIN_BETA_T. At large n the R2 floor binds; at small n the t floor does.
+    """
+    if n < MIN_BETA_N or r2 < MIN_BETA_R2:
+        return False
+    if r2 >= 1.0:
+        return True
+    return ((r2 * (n - 2)) / (1.0 - r2)) ** 0.5 >= MIN_BETA_T
 
 # Reference examples shown in the UI per unit type
 UNIT_EXAMPLES = {
@@ -155,7 +170,7 @@ def _load_betas(regime: str, directions: dict) -> dict:
     """
     Best usable monthly beta per (source, target).
     Candidates: the requested regime first, then 'all'; within each, highest R².
-    A candidate is usable only if R² >= MIN_BETA_R2, n >= MIN_BETA_N and its sign
+    A candidate is usable only if it passes beta_gate (R² >= MIN_BETA_R2, n >= MIN_BETA_N, |t| >= MIN_BETA_T) and its sign
     matches the edge's stated direction. Monthly only, so betas share the return
     definition used for sigma and the shock conversion.
     """
@@ -177,7 +192,7 @@ def _load_betas(regime: str, directions: dict) -> dict:
             continue
         beta = float(row["beta"])
         want = directions.get(key)
-        if float(row["r_squared"]) < MIN_BETA_R2 or int(row["n_obs"]) < MIN_BETA_N:
+        if not beta_gate(float(row["r_squared"]), int(row["n_obs"])):
             continue
         if want is not None and beta * want <= 0:
             continue

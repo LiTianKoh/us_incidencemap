@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T06:26:16+00:00",
+  "generated_at": "2026-12-09T14:16:49+00:00",
   "params": {
     "min_train_months": 60,
     "min_oos_months": 36,
@@ -2897,18 +2897,6 @@
       "n_affected": 7,
       "affected": [
         {
-          "node": "bitcoin",
-          "n_hops": 1,
-          "path": [
-            "vix",
-            "bitcoin"
-          ],
-          "predicted": -14.527,
-          "unit": "%",
-          "empirical": true,
-          "scored": true
-        },
-        {
           "node": "sec_tech",
           "n_hops": 1,
           "path": [
@@ -2933,6 +2921,18 @@
           "scored": true
         },
         {
+          "node": "bitcoin",
+          "n_hops": 1,
+          "path": [
+            "vix",
+            "bitcoin"
+          ],
+          "predicted": -7.259,
+          "unit": "%",
+          "empirical": false,
+          "scored": true
+        },
+        {
           "node": "consumer_sent",
           "n_hops": 2,
           "path": [
@@ -2953,7 +2953,7 @@
             "bitcoin",
             "ethereum"
           ],
-          "predicted": -1.533,
+          "predicted": -0.766,
           "unit": "%",
           "empirical": false,
           "scored": true
@@ -2966,7 +2966,7 @@
             "bitcoin",
             "coinbase_stock"
           ],
-          "predicted": -1.408,
+          "predicted": -0.704,
           "unit": "%",
           "empirical": false,
           "scored": false
@@ -2979,14 +2979,14 @@
             "bitcoin",
             "crypto_etf_flows"
           ],
-          "predicted": -1.162,
+          "predicted": -0.581,
           "unit": "%",
           "empirical": false,
           "scored": false
         }
       ],
       "n_scored": 5,
-      "n_empirical": 4,
+      "n_empirical": 3,
       "hit_rate_all": 1.0,
       "hit_rate_empirical": 1.0,
       "by_hop": {
@@ -2999,16 +2999,16 @@
           "hit_rate": 1.0
         }
       },
-      "corr_pred_realised": 0.234,
-      "median_scale": 0.74,
+      "corr_pred_realised": -0.182,
+      "median_scale": 0.75,
       "nodes": [
         {
           "node": "bitcoin",
           "n_hops": 1,
-          "predicted": -14.527,
+          "predicted": -7.259,
           "realised": -47.894,
           "unit": "%",
-          "empirical": true,
+          "empirical": false,
           "sign_hit": true,
           "path": [
             "vix",
@@ -3018,7 +3018,7 @@
         {
           "node": "ethereum",
           "n_hops": 2,
-          "predicted": -1.533,
+          "predicted": -0.766,
           "realised": -40.049,
           "unit": "%",
           "empirical": false,
@@ -3897,27 +3897,27 @@
     "by_depth": [
       {
         "hops": 1,
-        "paths": 70,
-        "obs": 13452,
-        "skill": 0.1586,
-        "median_path_skill": 0.1206,
-        "share_beating_zero": 0.8
+        "paths": 64,
+        "obs": 12430,
+        "skill": 0.1694,
+        "median_path_skill": 0.163,
+        "share_beating_zero": 0.844
       },
       {
         "hops": 2,
-        "paths": 95,
-        "obs": 16144,
-        "skill": 0.0524,
+        "paths": 84,
+        "obs": 14251,
+        "skill": 0.0578,
         "median_path_skill": 0.0046,
-        "share_beating_zero": 0.547
+        "share_beating_zero": 0.548
       },
       {
         "hops": 3,
-        "paths": 120,
-        "obs": 16972,
-        "skill": 0.01,
-        "median_path_skill": -0.0011,
-        "share_beating_zero": 0.425
+        "paths": 103,
+        "obs": 13948,
+        "skill": 0.012,
+        "median_path_skill": -0.0007,
+        "share_beating_zero": 0.437
       }
     ]
   }
